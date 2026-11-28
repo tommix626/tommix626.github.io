@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
+  <rect width="480" height="340" fill="#f7f1e9"/>
+  <g fill="#dac2a5"><rect x="52" y="65" width="56" height="28" rx="5"/><rect x="116" y="65" width="56" height="28" rx="5"/><rect x="180" y="65" width="56" height="28" rx="5"/><rect x="244" y="65" width="56" height="28" rx="5"/><rect x="308" y="65" width="56" height="28" rx="5"/><rect x="372" y="65" width="56" height="28" rx="5"/></g>
+  <g stroke="#ba9671" stroke-width="2" fill="none"><path d="M80 107 200 150m200-43L280 150M240 212v40m-7-7 7 7 7-7"/></g>
+  <rect x="135" y="140" width="210" height="70" rx="12" fill="#a36d38"/>
+  <text x="240" y="184" text-anchor="middle" fill="#fff" font-family="monospace" font-size="25">skill()</text>
+  <g fill="#dac2a5"><rect x="162" y="257" width="44" height="22" rx="5"/><rect x="218" y="257" width="44" height="22" rx="5"/><rect x="274" y="257" width="44" height="22" rx="5"/></g>
+  <text x="240" y="315" text-anchor="middle" fill="#936e48" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">TURN EXPERIENCE INTO SKILLS</text>
+</svg>

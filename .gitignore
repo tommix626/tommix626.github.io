@@ -1,0 +1,34 @@
+_site
+.bundle
+.DS_store
+.idea
+.jekyll-cache
+.jekyll-metadata
+.ruby-version
+.sass-cache
+.tweet-cache
+.venv
+assets/libs/
+assets/rendercv/rendercv_output/*.typ
+al-folio-upgrade-report.md
+node_modules/
+output/playwright/
+test-results/
+vendor
+
+# Python bytecode from bin/ helper scripts
+__pycache__/
+*.pyc
+
+_config.local.yml
+CONTENT_NOTES.md
+
+# Private notebook material is archived outside this repository; never publish it.
+_data/notebook.json
+_pages/notebook.md
+_includes/notebook-shelf.liquid
+_includes/personal-home.liquid
+_includes/media-dialog.liquid
+_includes/playable-preview.liquid
+# Portal submission PDFs are not website assets.
+**/*portal-SOP*.pdf

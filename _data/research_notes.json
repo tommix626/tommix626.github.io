@@ -1,0 +1,16 @@
+[
+  {
+    "id": "rereading-and-memory",
+    "title": "Long-context learning in linear sequence models",
+    "collaboration": "With Yoon Kim · MIT CSAIL",
+    "description": "I'm investigating selective rereading during pretraining for linear sequence models, including Gated DeltaNet. The central question is how limited recurrent memory can retain useful abstractions while recovering details from earlier context when needed.",
+    "status": "Ongoing research"
+  },
+  {
+    "id": "preference-rankings",
+    "title": "Human and LLM preference rankings",
+    "collaboration": "With Jason Eisner · Johns Hopkins University",
+    "description": "This work studies models of human and LLM preference rankings.",
+    "todo": "Describe the research question, the models we developed, and my contributions."
+  }
+]

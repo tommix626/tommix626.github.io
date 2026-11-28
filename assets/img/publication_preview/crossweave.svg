@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
+  <rect width="480" height="340" fill="#f3eff7"/>
+  <g fill="#fff" stroke="#c9bdd8" stroke-width="2"><rect x="45" y="60" width="165" height="210" rx="10"/><rect x="270" y="60" width="165" height="210" rx="10"/></g>
+  <g fill="#d4c9e3"><rect x="64" y="83" width="127" height="39" rx="5"/><rect x="64" y="141" width="127" height="39" rx="5"/><rect x="64" y="199" width="127" height="39" rx="5"/><rect x="289" y="83" width="127" height="39" rx="5"/><rect x="289" y="141" width="127" height="39" rx="5"/><rect x="289" y="199" width="127" height="39" rx="5"/></g>
+  <g stroke="#86699f" stroke-width="3" fill="none"><path d="M191 102C250 102 230 219 289 219M191 160H289M191 219C250 219 230 102 289 102"/></g>
+  <text x="240" y="315" text-anchor="middle" fill="#7a648f" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">CONNECT PERSPECTIVES</text>
+</svg>

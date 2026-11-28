@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
+  <rect width="480" height="340" fill="#edf5f2"/>
+  <g fill="none" stroke="#48796c" stroke-width="3" stroke-linejoin="round">
+    <path d="M52 77h152a14 14 0 0 1 14 14v87a14 14 0 0 1-14 14h-83l-30 23v-23H52a14 14 0 0 1-14-14V91a14 14 0 0 1 14-14Z"/>
+    <path d="M65 109h89m-89 27h56m-56 27h94" opacity=".55"/>
+    <path d="M235 139h40m-8-8 8 8-8 8"/>
+    <path d="M364 176v29m-8-8 8 8 8-8"/>
+    <rect x="300" y="107" width="128" height="67" rx="12"/>
+    <path d="M306 220h116a12 12 0 0 1 12 12v25a12 12 0 0 1-12 12h-52l-23 16v-16h-41a12 12 0 0 1-12-12v-25a12 12 0 0 1 12-12Z"/>
+  </g>
+  <text x="180" y="154" text-anchor="middle" fill="#48796c" font-family="Arial,sans-serif" font-size="45">?</text>
+  <g fill="#48796c"><circle cx="326" cy="141" r="7"/><circle cx="351" cy="141" r="7" opacity=".4"/><circle cx="377" cy="141" r="7"/><circle cx="402" cy="141" r="7" opacity=".4"/></g>
+  <text x="364" y="92" text-anchor="middle" fill="#4c7569" font-family="Arial,sans-serif" font-size="18">PROBE</text>
+  <text x="364" y="251" text-anchor="middle" fill="#48796c" font-family="Arial,sans-serif" font-size="22">Clarify?</text>
+  <text x="240" y="319" text-anchor="middle" fill="#4c7569" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">KNOW WHAT IS MISSING</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
+  <rect width="480" height="340" fill="#edf5f2"/>
+  <g stroke="#87aba0" stroke-width="2" fill="none"><path d="M94 90 184 90 139 169 94 90m90 0 65 79H139l45-79M139 169 94 241m45-72 45 72m65-72 47-79"/><path d="M265 170h44m-7-7 7 7-7 7"/></g>
+  <g fill="#48796c"><circle cx="94" cy="90" r="20"/><circle cx="139" cy="169" r="20"/><circle cx="184" cy="241" r="20"/></g>
+  <g fill="#edf5f2" stroke="#48796c" stroke-width="2" stroke-dasharray="4 4"><circle cx="184" cy="90" r="20"/><circle cx="249" cy="169" r="20"/><circle cx="94" cy="241" r="20"/><circle cx="296" cy="90" r="20"/></g>
+  <path d="M328 220h107m-99 0c14 0 13-110 45-110s30 110 48 110" fill="none" stroke="#48796c" stroke-width="3"/>
+  <path d="M336 220c14 0 13-110 45-110s30 110 48 110Z" fill="#48796c" opacity=".15"/>
+  <text x="240" y="315" text-anchor="middle" fill="#4c7569" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">REASON ABOUT THE MISSING</text>
+</svg>

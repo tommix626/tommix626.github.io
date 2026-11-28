@@ -1,0 +1,96 @@
+[
+  {
+    "paper_key": "wang2026pipet",
+    "title": "Pipelined Transformer: Autoregressive Generation with Increased Parallelism",
+    "authors": [{ "name": "Xiheng Tom Wang", "self": true }, { "name": "Sriram Sai Ganesh" }, { "name": "Jason Eisner" }],
+    "abstract_source": "https://www.cs.jhu.edu/~jason/papers/#wang-et-al-2026",
+    "links": [
+      {
+        "label": "OpenReview",
+        "url": "https://openreview.net/forum?id=ORnDqWLo1e&nesting=2&sort=date-desc"
+      },
+      {
+        "label": "Interactive project page",
+        "url": "https://anonymous.4open.science/w/pipet-website-8677/"
+      }
+    ],
+    "figure": {
+      "path": "/assets/img/paper_figures/pipet-results.png",
+      "alt": "Test loss against decoding time per token for models from 4M to 200M parameters. PipeT models are stars; standard Transformer variants are circles.",
+      "width": 1169,
+      "height": 942,
+      "caption": "Quality–latency tradeoff across parameter budgets. Stars denote PipeT; circles denote standard Transformer variants. Lower and further left is better.",
+      "source": "https://anonymous.4open.science/w/pipet-website-8677/"
+    },
+    "abstract": [
+      "Transformers are slow at generating text. Each token must be fully generated before work starts on the next token. Diffusion models break this serial decoding bottleneck, but they are non-autoregressive latent-variable models. We propose pipet, a pipelined architecture that remains autoregressive and simple to train. Tokens are decoded in parallel while attending to one another bidirectionally, as in diffusion, but token i+1 is slightly delayed with respect to token i, so it can depend autoregressively on token i and all previous tokens. This architecture decodes faster than a standard Transformer, reduces KV cache size, and is formally more expressive. Although pretraining and prompt prefilling are slower than in a standard Transformer, this tradeoff may be worth it when generation is a bottleneck, as when generating code or long reasoning traces during RL training or after deployment.",
+      "We evaluate models with 4M–200M parameters trained on the SlimPajama-6B subset using Chinchilla-style token budgets. At 100M parameters, a 3-layer pipet matches the test loss of a 4-layer standard Transformer of the same size while decoding 1.8× faster with a 3.1× smaller KV cache. It nearly matches a 16-layer standard Transformer (the optimal number of layers that we evaluated at this parameter budget), with only 0.0228 bpb (1.86%) higher test loss while decoding 4.4× faster with a 6.3× smaller KV cache."
+    ]
+  },
+  {
+    "paper_key": "singh2026marformer",
+    "title": "A Transformer for Predicting Missing Data Distributions",
+    "authors": [{ "name": "Prabhav Singh" }, { "name": "Xiheng Tom Wang", "self": true }, { "name": "Haojun Shi" }, { "name": "Jason Eisner" }],
+    "abstract_source": "https://arxiv.org/abs/2610.12379",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2610.12379"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2610.12379"
+      }
+    ],
+    "figure": {
+      "path": "/assets/img/paper_figures/marformer-architecture.png",
+      "alt": "Marformer architecture: variable and entity tokens exchange information through relational attention to predict distributions over missing variables.",
+      "caption": "Marformer architecture (Figure 2a): variable and entity representations interact through attention to predict missing-variable distributions.",
+      "source": "https://arxiv.org/html/2610.12379v1#S3.F2",
+      "width": 6140,
+      "height": 3665
+    },
+    "abstract": [
+      "Real decisions are made under incomplete information. If we observe only some of the random variables we need, we can predict the others. The conditional marginals over the missing variables are the key ingredient for computing Bayes risk and Value of Information (VOI), the expected gain from acquiring one more observation before deciding. We present the Marformer, a Transformer trained to directly predict conditional marginals given any set of observed values.",
+      "Like BERT, which is trained to predict missing words from context, the Marformer constructs a hidden-vector representation for each distribution p(Xᵢ) and iteratively refines it through attention to other distributions p(Xⱼ). Unlike generative approaches, the Marformer does not model the full joint distribution, requires no domain knowledge of the data-generating process, and makes all predictions in a single forward pass.",
+      "We evaluate across three synthetic domains with missing data—Bayesian networks, discretized multivariate Gaussians, and structured annotation data. The Marformer can match or outperform classical missing-data methods, even when those methods are given the true model family and prior that generated the synthetic data. We also evaluate on a real annotation dataset, where the Marformer outperforms the evaluated baselines at the largest training size. In both cases, the Marformer is substantially faster than the evaluated generative baselines."
+    ]
+  },
+  {
+    "paper_key": "huang2026speedrunner",
+    "title": "Better, Faster, Stronger: Programmatic Skill Learning Best Reduces Agent Cost",
+    "authors": [
+      { "name": "Zixi Huang" },
+      { "name": "Xiheng Wang", "self": true },
+      { "name": "Andrew Wang" },
+      { "name": "William Jurayj" },
+      { "name": "Bernal Jiménez Gutiérrez" },
+      { "name": "Daniel Khashabi" },
+      { "name": "Nicholas Andrews" }
+    ],
+    "abstract_source": "https://arxiv.org/abs/2608.11338",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2608.11338"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2608.11338"
+      }
+    ],
+    "figure": {
+      "path": "/assets/img/paper_figures/speedrunner-results.svg",
+      "alt": "Performance versus average cost per trace across three embodied environments, comparing SpeedRunner with other skill-learning approaches.",
+      "caption": "Performance versus average cost per trace on three embodied environments using GPT-5.4-mini (Figure 1). The comparison considers both task performance and cost.",
+      "source": "https://arxiv.org/html/2608.11338v1#S1.F1",
+      "width": 1425,
+      "height": 366
+    },
+    "abstract": [
+      "Recently, the practice of augmenting LLM agent capability with skills has gained prevalence. We explore the cost effective adaptation of agents to novel domains by means of learning skills. Existing works focus on performance gain over cost effectiveness. As a result, little is known about what skill learning strategies save cost. We argue that among all the different skill learning methods, those that view skills as programs can achieve the best cost reduction.",
+      "By executing sequences of actions deterministically, a program-augmented agent can reliably and cheaply achieve goals that would otherwise require trial and error and risk degenerate behavior over long horizons. An agent can learn at inference time by incrementally discovering these programs and equipping them for future tasks. We hypothesize that past trajectories contain enough signal to guide skill learning, even without replay or validation, provided the agent can learn to analyze them.",
+      "To test our claims, we propose SpeedRunner, a coding agent that analyzes trajectories and refactors skills for better performance on future tasks. Across three different embodied environments, we show that SpeedRunner consistently achieves the frontier in learning and cost reduction while remaining robust against distribution shifts and environmental randomness."
+    ]
+  }
+]

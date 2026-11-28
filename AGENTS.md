@@ -1,0 +1,17 @@
+# Xiheng Tom Wang academic website
+
+This is a personal site built from al-folio v1.2, not the upstream starter. Site-specific layouts, includes, and CSS are permitted. Keep normal content edits in `_pages`, `_data`, and `_bibliography`. Track any overridden gem-owned files with `bundle exec al-folio upgrade overrides audit`.
+
+The user's designated working repository is `/Users/xhwang/Desktop/JHU/Personal Website/tommix626.github.io`. Continue website edits here; the original working copy was moved from the PhD Application workspace.
+
+Design principle: minimize the effort visitors need to explore. Put useful context, visual previews, and playable media directly on the page; link to the specific resource or performance rather than making people search an external homepage. Keep keyboard and touch access as convenient as hover. Do not autoplay media before a visitor asks to play it.
+
+The notebook and personal-influences content must never be published, including in Git history, generated pages, search data, or the agent edition. Its private archive is outside this repository. Keep research questions and research identity compact and above Selected Projects and Publications; public research questions live separately in `_data/research_questions.json`.
+
+The homepage body lives in `_includes/home-content.md` and also generates `/agents.txt` and `/llms.txt`. Keep those endpoints as plain text with the privacy guidance first. Preserve contact redaction in `_includes/agent-profile.liquid`; run `ruby -rbundler/setup bin/check-agent-text.rb PATH_TO_BUILD` after changing shared content or the filter. The agent edition is not an access-control mechanism for other public pages or the user-supplied CV.
+
+The user explicitly approved `SOP_for_web.pdf` for the public website on November 25, 2026. Preserve that supplied version unchanged at `assets/pdf/Xiheng_Tom_Wang_SOP.pdf`, displayed at `/sop/` beside the CV. Other SOP drafts, transcripts, phone numbers, student identifiers, and private application materials must not be published. Distinguish published papers, preprints, manuscripts, and ongoing work. Do not invent links, results, or publication acceptances.
+
+On November 28, 2026, the user also authorized the full school-specific web SOPs at `/sop/mit/` and `/sop/uiuc/`, and deployment of the current site to `tommix626.github.io`. Copy only the explicitly supplied `*-web-SOP-full.pdf` versions unchanged. The corresponding `*-portal-SOP-1k.pdf` files are submission documents and must not enter this repository or deployment. Run `ruby bin/check-public-site.rb PATH_TO_BUILD` before deployment in addition to the checks below.
+
+Validate with a Jekyll build, al-folio upgrade audits, formatting checks, and browser checks of affected pages. The production base URL is blank because this is a GitHub user site.

@@ -1,0 +1,111 @@
+---
+---
+{% assign research = site.data.research[entry.key] %}
+<article class="paper-entry" id="{{ entry.key }}">
+  {% if entry.preview %}
+    {% assign extension = entry.preview | split: '.' | last | downcase %}
+    {% if extension == 'mp4' or extension == 'webm' %}
+      <div class="paper-visual">
+        <video controls muted playsinline preload="none" aria-label="{{ research.name | escape }} preview">
+          <source src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}">
+        </video>
+      </div>
+    {% else %}
+      <a class="paper-visual" href="{{ research.path | relative_url }}" aria-label="Explore {{ research.name | escape }}">
+        <img
+          src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
+          alt="{{ research.image_alt | escape }}"
+          width="240"
+          height="170"
+          loading="lazy"
+        >
+      </a>
+    {% endif %}
+  {% endif %}
+  <div class="paper-content">
+    <p class="paper-meta">
+      <span>{{ entry.abbr }}</span> · {{ entry.year -}}
+      {%- if research.topic %} · {{ research.topic }}{% endif %}
+    </p>
+    <h3 class="paper-title">
+      <a href="{{ research.path | relative_url }}">{{ entry.title }}</a>
+    </h3>
+    {% assign author_count = entry.author_array | size %}
+    {% assign equal_contribution_count = research.equal_contribution_count | default: 3 %}
+    {% if author_count > 7 %}
+      <details class="author-details">
+        <summary>{{ author_count }} authors, including Xiheng Tom Wang</summary>
+    {% endif %}
+    <div class="paper-authors">
+      {% for author in entry.author_array %}
+        {% assign author_first = author.first | remove: '*' %}
+        {% if author.last == 'Wang' and site.scholar.first_name contains author_first -%}
+          <strong>
+            {{- author.first }}
+            {{ author.last -}}
+          </strong>
+        {%- else -%}
+          {{- author.first }}
+          {{ author.last -}}
+        {%- endif -%}
+        {%- if research.equal_contribution and forloop.index <= equal_contribution_count -%}
+          <sup>*</sup>
+        {%- endif -%}
+        {%- unless forloop.last %}, {% endunless %}
+      {% endfor %}
+    </div>
+    {% if author_count > 7 %}</details>{% endif %}
+    {% if research.equal_contribution %}
+      <p class="contribution-note">
+        * Equal contribution{% if research.random_author_order %}; author order determined randomly{% endif %}.
+      </p>
+    {% endif %}
+    {% if research.author_order_note %}
+      <p class="contribution-note">{{ research.author_order_note }}</p>
+    {% endif %}
+    <p class="paper-summary">{{ research.summary }}</p>
+    <div class="paper-links">
+      <a class="paper-button" href="{{ research.path | relative_url }}">Project</a>
+      {% if entry.arxiv -%}
+        <a class="paper-button" href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
+      {%- endif %}
+      {% if entry.pdf -%}
+        {% assign pdf_first_character = entry.pdf | slice: 0 %}
+        <a class="paper-button" href="{% if pdf_first_character == '/' %}{{ entry.pdf | relative_url }}{% else %}{{ entry.pdf }}{% endif %}">Paper</a>
+      {%- endif %}
+      {% if entry.doi -%}
+        <a class="paper-button" href="https://doi.org/{{ entry.doi }}">DOI</a>
+      {%- endif %}
+      {% if research.show_snapshot %}
+        <button class="paper-button snapshot-button" type="button" data-open-dialog="snapshot-{{ entry.key }}">Research snapshot</button>
+      {% endif %}
+    </div>
+    <details class="paper-details">
+      <summary>Summary & my contribution</summary>
+      <div class="details-body">
+        <p>{{ entry.abstract }}</p>
+        <p><strong>My contribution.</strong> {{ research.contribution }}</p>
+      </div>
+    </details>
+    <details class="paper-details">
+      <summary>Cite</summary>
+      <div class="details-body">
+        <pre><code>{{ entry.bibtex | hideCustomBibtex | escape }}</code></pre>
+        <button type="button" class="paper-button" data-copy-citation>Copy citation</button><span class="copy-status" role="status"></span>
+      </div>
+    </details>
+  </div>
+  {% if research.show_snapshot %}
+    <dialog class="research-dialog" id="snapshot-{{ entry.key }}" aria-labelledby="snapshot-title-{{ entry.key }}">
+      <div class="dialog-top">
+        <span class="paper-meta">Research snapshot · {{ entry.year }}</span
+        ><button type="button" class="paper-button" data-close-dialog>Close</button>
+      </div>
+      <h2 id="snapshot-title-{{ entry.key }}">{{ research.name }}</h2>
+      <p>{{ research.summary }}</p>
+      {% include research-widget.liquid research=research %}
+      <p class="dialog-contribution"><strong>My contribution.</strong> {{ research.contribution }}</p>
+      <a href="{{ research.path | relative_url }}">Read the project overview</a>
+    </dialog>
+  {% endif %}
+</article>

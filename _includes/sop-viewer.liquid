@@ -1,0 +1,15 @@
+{% assign sop_pdf_url = page.sop_pdf | relative_url %}
+
+<div class="cv-actions">
+  <a class="paper-button" href="{{ sop_pdf_url }}" target="_blank" rel="noopener">Open PDF in a new tab</a>
+  <a class="paper-button" href="{{ sop_pdf_url }}" download="{{ page.sop_pdf | split: '/' | last }}">Download PDF</a>
+</div>
+
+<object
+  class="cv-pdf"
+  data="{{ sop_pdf_url }}#view=FitH&amp;navpanes=0"
+  type="application/pdf"
+  aria-label="{{ page.pdf_label | default: 'Xiheng Tom Wang’s statement of purpose, three-page PDF' | escape }}"
+>
+  <p>Your browser cannot display the PDF here. <a href="{{ sop_pdf_url }}">Open or download my SOP</a>.</p>
+</object>

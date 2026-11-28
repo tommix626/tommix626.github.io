@@ -1,0 +1,14 @@
+{% for note in site.data.research_notes %}
+  <dialog class="research-dialog" id="research-note-{{ note.id }}" aria-labelledby="research-note-title-{{ note.id }}">
+    <div class="dialog-top">
+      <p class="paper-meta">{{ note.status | default: 'Research note' }}</p>
+      <button class="paper-button" type="button" data-close-dialog aria-label="Close {{ note.title | escape }}" autofocus>Close ×</button>
+    </div>
+    <h2 id="research-note-title-{{ note.id }}">{{ note.title }}</h2>
+    <p class="paper-meta">{{ note.collaboration }}</p>
+    <p>{{ note.description }}</p>
+    {% if note.todo %}
+      <p class="draft-todo">[TODO: {{ note.todo }}]</p>
+    {% endif %}
+  </dialog>
+{% endfor %}

@@ -1,0 +1,62 @@
+{% for card in site.data.interest_cards %}
+  {% assign research = site.data.research[card.paper_key] %}
+  {% assign equal_contribution_count = research.equal_contribution_count | default: 3 %}
+  <dialog class="research-dialog interest-card" id="interest-{{ card.paper_key }}" aria-labelledby="interest-title-{{ card.paper_key }}">
+    <div class="dialog-top">
+      <p class="paper-meta">
+        <span>{{ research.name }}</span> · {{ research.status }}
+      </p>
+      <button class="paper-button" type="button" data-close-dialog aria-label="Close {{ research.name }} paper card" autofocus>Close ×</button>
+    </div>
+    <h2 id="interest-title-{{ card.paper_key }}">{{ card.title }}</h2>
+    <div class="paper-authors">
+      {% for author in card.authors -%}
+        <span>
+          {%- if author.self -%}
+            <strong>{{ author.name | escape }}</strong>
+          {%- else -%}
+            {{- author.name | escape -}}
+          {%- endif -%}
+          {%- if research.equal_contribution and forloop.index <= equal_contribution_count -%}
+            <sup>*</sup>
+          {%- endif -%}
+        </span>
+        {%- unless forloop.last %}, {% endunless %}
+      {%- endfor %}
+    </div>
+    {% if research.equal_contribution %}
+      <p class="contribution-note">
+        * Equal contribution{% if research.random_author_order %}; author order determined randomly{% endif %}.
+      </p>
+    {% endif %}
+    <p class="paper-summary"><strong>In brief.</strong> {{ research.summary }}</p>
+    <div class="paper-links" aria-label="{{ research.name }} resources">
+      {% for link in card.links %}
+        <a class="paper-button" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+      {% endfor %}
+      <a class="paper-button" href="#{{ card.paper_key }}" data-close-dialog>View selected entry</a>
+    </div>
+    <figure class="interest-figure">
+      <a href="{{ card.figure.path | relative_url }}" target="_blank" rel="noopener" aria-label="View {{ research.name }} figure at full size">
+        <img
+          src="{{ card.figure.path | relative_url }}"
+          alt="{{ card.figure.alt | escape }}"
+          width="{{ card.figure.width }}"
+          height="{{ card.figure.height }}"
+          loading="lazy"
+        >
+      </a>
+      <figcaption>
+        {{ card.figure.caption }}
+        <a href="{{ card.figure.source }}" target="_blank" rel="noopener noreferrer">Figure source</a> · Click to enlarge.
+      </figcaption>
+    </figure>
+    <h3>Abstract</h3>
+    <div class="interest-abstract">
+      {% for paragraph in card.abstract %}
+        <p>{{ paragraph | escape }}</p>
+      {% endfor %}
+    </div>
+    <p class="interest-source">From the <a href="{{ card.abstract_source }}" target="_blank" rel="noopener noreferrer">authors’ abstract</a>.</p>
+  </dialog>
+{% endfor %}

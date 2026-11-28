@@ -1,0 +1,65 @@
+{% assign r = include.research %}
+{% if r.metrics %}
+  <div class="metric-widget" data-metric-widget data-metrics="{{ r.metrics | jsonify | escape }}" data-model="{{ r.name | escape }}">
+    <div class="metric-controls" role="group" aria-label="Choose a result">
+      {% for metric in r.metrics -%}
+        <button
+          type="button"
+          class="metric-choice"
+          data-metric-index="{{ forloop.index0 }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+        >
+          {{ metric.label }}
+        </button>
+      {%- endfor %}
+    </div>
+    <div class="metric-output" aria-live="polite">
+      <p class="metric-headline">{{ r.metrics[0].headline }}</p>
+      <p class="metric-axis">{{ r.metrics[0].unit }}</p>
+      <div class="metric-row">
+        <span>Baseline</span>
+        <div class="metric-track"><span class="metric-bar baseline-bar" style="width: {{ r.metrics[0].baseline_width }}%"></span></div>
+        <strong data-baseline-value>{{ r.metrics[0].baseline_label }}</strong>
+      </div>
+      <div class="metric-row">
+        <span>{{ r.name }}</span>
+        <div class="metric-track"><span class="metric-bar model-bar" style="width: {{ r.metrics[0].model_width }}%"></span></div>
+        <strong data-model-value>{{ r.metrics[0].model_label }}</strong>
+      </div>
+      <p class="metric-context">{{ r.metrics[0].context }}</p>
+    </div>
+    <p class="widget-footnote">{{ r.result_note }}</p>
+  </div>
+{% elsif r.steps %}
+  <div class="step-widget" data-step-widget>
+    <p class="widget-label">A conceptual walkthrough</p>
+    <div class="step-controls" role="group" aria-label="Explore the approach">
+      {% for step in r.steps -%}
+        <button
+          type="button"
+          class="metric-choice"
+          data-step-index="{{ forloop.index0 }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+        >
+          {{ step.label }}
+        </button>
+      {%- endfor %}
+    </div>
+    {% for step in r.steps %}
+      <div
+        class="step-panel"
+        data-step-panel="{{ forloop.index0 }}"
+        {% unless forloop.first %}
+          hidden
+        {% endunless %}
+      >
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+        {% if step.code %}
+          <pre><code>{{ step.code | escape }}</code></pre>
+        {% endif %}
+      </div>
+    {% endfor %}
+    <p class="widget-footnote">{{ r.result_note }}</p>
+  </div>
+{% endif %}

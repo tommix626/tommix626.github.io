@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
+  <rect width="480" height="340" fill="#eff1fa"/>
+  <g stroke="#d5daeb" stroke-width="1"><path d="M55 93H431M55 143H431M55 193H431M55 243H431"/><path d="M97 70V263M167 70V263M237 70V263M307 70V263M377 70V263"/></g>
+  <g fill="#4353a4"><rect x="63" y="229" width="67" height="28" rx="6"/><rect x="133" y="179" width="67" height="28" rx="6"/><rect x="203" y="129" width="67" height="28" rx="6"/><rect x="273" y="79" width="67" height="28" rx="6"/></g>
+  <g fill="#8593cd"><rect x="133" y="229" width="67" height="28" rx="6"/><rect x="203" y="179" width="67" height="28" rx="6"/><rect x="273" y="129" width="67" height="28" rx="6"/><rect x="343" y="79" width="67" height="28" rx="6"/></g>
+  <g fill="#bdc6e5"><rect x="203" y="229" width="67" height="28" rx="6"/><rect x="273" y="179" width="67" height="28" rx="6"/><rect x="343" y="129" width="67" height="28" rx="6"/></g>
+  <path d="M63 280H408m-9-7 9 7-9 7" fill="none" stroke="#6a7394" stroke-width="2"/>
+  <text x="240" y="315" text-anchor="middle" fill="#566181" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">OVERLAP COMPUTATION</text>
+</svg>

@@ -1,0 +1,11 @@
+---
+layout: page
+---
+{% assign research = site.data.research[page.paper_key] %}
+<div class="project-intro">
+  <span class="project-status">{{ research.status }}</span>
+  <p class="project-summary">{{ research.summary }}</p>
+</div>
+{% include research-widget.liquid research=research %}
+<div class="project-narrative">{{ content }}</div>
+<div class="project-footer"><a href="{{ '/publications/' | relative_url }}">All publications</a><a href="{{ '/' | relative_url }}">About me</a></div>

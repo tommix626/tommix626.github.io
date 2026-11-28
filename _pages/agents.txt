@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /agents.txt
+---
+{% include agent-profile.liquid %}

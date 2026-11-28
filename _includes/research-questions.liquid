@@ -1,0 +1,17 @@
+<section class="personal-section question-section" aria-labelledby="questions-heading">
+  <h2 id="questions-heading">Questions that keep me up at night</h2>
+  <p class="personal-aside">Dots not connected yet. Happy to chat about any of these.</p>
+  <ul class="question-list">
+    {% for question in site.data.research_questions %}
+      <li>
+        <details class="question-note">
+          <summary>{{ question.title }}</summary>
+          <div class="question-body">
+            <p>{{ question.note }}</p>
+            <p class="draft-todo">[TODO: {{ question.todo }}]</p>
+          </div>
+        </details>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

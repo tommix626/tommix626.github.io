@@ -1,0 +1,66 @@
+{%- capture source -%}{% include home-content.md %}{%- endcapture -%}
+{%- assign source = source | markdownify | regex_replace: '[\r\n\t ]+', ' ' -%}
+{%- capture gap %}
+
+{% endcapture -%}
+{%- capture line %}
+{% endcapture -%}
+{%- capture absolute_href -%}href="{{ site.url }}/{%- endcapture -%}
+{%- capture absolute_fragment -%}href="{{ '/' | absolute_url }}#{%- endcapture -%}
+{%- assign heading = gap | append: '## ' -%}
+{%- assign subheading = gap | append: '### ' -%}
+{%- comment -%}
+  Build from the shared homepage, not the layout: navigation, metadata, scripts, and footer never enter this edition.
+  Remove private destinations before converting public links to readable text. Redact contact patterns again after conversion.
+{%- endcomment -%}
+{%- assign source = source
+  | regex_replace: '<p[^>]*class="agent-note"[^>]*>[\s\S]*?</p>', ''
+  | regex_replace: '<p[^>]*class="[^"]*preview-hint[^"]*"[^>]*>[\s\S]*?</p>', ''
+  | regex_replace: '<div[^>]*class="profile-links"[^>]*>[\s\S]*?</div>', '[Personal contact details and profile links omitted.]'
+  | regex_replace: '<script\b[^>]*>[\s\S]*?</script>', ''
+  | regex_replace: '<style\b[^>]*>[\s\S]*?</style>', ''
+  | regex_replace: '<iframe\b[^>]*>[\s\S]*?</iframe>', ''
+  | regex_replace: '<dialog\b[^>]*id="music-player"[^>]*>[\s\S]*?</dialog>', ''
+  | regex_replace: '<a\b[^>]*data-close-dialog[^>]*>[\s\S]*?</a>', ''
+  | regex_replace: '<a\b[^>]*class="paper-visual"[^>]*>[\s\S]*?</a>', ''
+  | regex_replace: '<button\b[^>]*data-play-video="([A-Za-z0-9_-]{11})"[^>]*data-video-title="([^"]+)"[^>]*>[\s\S]*?</button>',
+    '\2 (https://www.youtube.com/watch?v=\1)'
+  | regex_replace: '<button\b[^>]*>[\s\S]*?</button>', ''
+  | regex_replace: '<a\b[^>]*href="(?i:mailto:|tel:|sms:)[^"]*"[^>]*>[\s\S]*?</a>', '[contact detail omitted]'
+  | regex_replace: '<a\b[^>]*href="[^"]*(?i:linkedin\.com|/cv/|/assets/pdf/)[^"]*"[^>]*>([\s\S]*?)</a>', '\1'
+  | regex_replace: 'href="/(?!/)', absolute_href
+  | replace: 'href="#', absolute_fragment
+  | regex_replace: '<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)</a>', '\2 (\1)'
+  | regex_replace: '<h[1-6]\b[^>]*>', heading
+  | regex_replace: '<summary\b[^>]*>', subheading
+  | regex_replace: '<li\b[^>]*>', '- '
+  | regex_replace: '</(?:p|h[1-6]|summary|div|section|article|figure|figcaption|details|pre)>', gap
+  | regex_replace: '</li>|<br\s*/?>', line
+  | strip_html
+  | replace: '&amp;', '&'
+  | replace: '&quot;', '"'
+  | replace: '&#39;', "'"
+  | replace: '&nbsp;', ' '
+  | replace: '&#64;', '@'
+  | replace: '&#x40;', '@'
+  | replace: '&#46;', '.'
+  | replace: '&#x2E;', '.'
+  | replace: '&lt;', '<'
+  | replace: '&gt;', '>'
+  | regex_replace: '[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}', '[email omitted]'
+  | regex_replace: '(?<!\d)(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}(?!\d)', '[phone omitted]'
+  | regex_replace: '[ \t]+', ' '
+  | regex_replace: '\n[ \t]+', line
+  | regex_replace: '(?m)^-[ \t]*$', ''
+  | regex_replace: '[ \t]+\n', line
+  | regex_replace: '\n{3,}', gap
+  | strip
+-%}
+{{- '%EF%BB%BF' | url_decode -}}
+{% include agent-guidance.txt %} Human-facing homepage: {{ '/' | absolute_url }}
+
+Plain-text edition: {{ '/agents.txt' | absolute_url }}
+
+# Homepage — text edition
+
+{{ source }}
