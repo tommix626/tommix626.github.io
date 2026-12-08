@@ -108,14 +108,15 @@
   });
   document.querySelectorAll("[data-sop-picker]").forEach((picker) => {
     const select = picker.querySelector("[data-sop-select]");
-    const link = picker.querySelector("[data-sop-link]");
-    const updateLink = () => {
-      link.href = select.value;
-      link.setAttribute("aria-label", `View statement: ${select.selectedOptions[0].textContent.trim()}`);
+    const currentOption = [...select.options].find((option) => option.defaultSelected);
+    const resetSelection = () => {
+      if (currentOption) select.value = currentOption.value;
     };
-    select.addEventListener("change", updateLink);
-    window.addEventListener("pageshow", updateLink);
-    updateLink();
+    select.addEventListener("change", () => {
+      if (select.value !== window.location.pathname) window.location.assign(select.value);
+    });
+    window.addEventListener("pageshow", resetSelection);
+    resetSelection();
     picker.querySelector(".sop-picker-controls").hidden = false;
   });
 })();
