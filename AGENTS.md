@@ -16,4 +16,6 @@ On November 28, 2026, the user also authorized the full school-specific web SOPs
 
 On December 8, 2026, the user authorized publishing additional full school SOPs when a short submission version links to them. The verified additions are Cornell, Harvard, Johns Hopkins, NYU, Princeton, and Yale. Check the full PDF’s school heading and faculty section against the short version and publish at its exact linked path; never substitute a short PDF. `_data/sops.json` is the catalogue used by every SOP page’s dropdown and the public-site checks. Keep the general statement first and school names alphabetized. Future additions need the same verification.
 
+The December 8 re-export refresh also includes Columbia and UT Austin at `/sop/columbia/` and `/sop/ut-austin/`. Prefer the newest full web PDF in its school folder; the seven refreshed files are named `*-SOP-Full_Web.pdf`. Every school-specific full PDF must include its matching “Why [school]” section and faculty discussion, not just a school header or the general research statement. Preserve the full supplied file unchanged.
+
 Validate with a Jekyll build, al-folio upgrade audits, formatting checks, and browser checks of affected pages. The production base URL is blank because this is a GitHub user site.

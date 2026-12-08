@@ -5,6 +5,11 @@
     "pdf": "/assets/pdf/Xiheng_Tom_Wang_SOP.pdf"
   },
   {
+    "label": "Columbia",
+    "url": "/sop/columbia/",
+    "pdf": "/assets/pdf/sop/columbia/COLUMBIA-web-SOP-full.pdf"
+  },
+  {
     "label": "Cornell",
     "url": "/sop/cornell/",
     "pdf": "/assets/pdf/sop/cornell/CORNELL-web-SOP-full.pdf"
@@ -38,6 +43,11 @@
     "label": "UIUC",
     "url": "/sop/uiuc/",
     "pdf": "/assets/pdf/sop/uiuc/UIUC-web-SOP-full.pdf"
+  },
+  {
+    "label": "UT Austin",
+    "url": "/sop/ut-austin/",
+    "pdf": "/assets/pdf/sop/ut-austin/UT-AUSTIN-web-SOP-full.pdf"
   },
   {
     "label": "Yale",

@@ -27,7 +27,7 @@ raise "Missing general SOP" unless urls.first == "/sop/"
 
 statements.each do |statement|
   url, pdf = statement.values_at("url", "pdf")
-  raise "Invalid SOP route: #{url}" unless url.match?(%r{\A/sop/(?:[a-z]+/)?\z})
+  raise "Invalid SOP route: #{url}" unless url.match?(%r{\A/sop/(?:[a-z]+(?:-[a-z]+)*/)?\z})
   if url != "/sop/"
     school = url.split("/").last
     raise "Not a full school SOP: #{pdf}" unless pdf.match?(%r{\A/assets/pdf/sop/#{school}/[A-Za-z_-]+-web-SOP-full\.pdf\z})
