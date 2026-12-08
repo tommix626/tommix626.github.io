@@ -449,6 +449,36 @@ body {
   padding-top: 1rem;
   border-top: 1px solid var(--research-line);
 }
+.sop-picker {
+  margin-bottom: 1.4rem;
+}
+.sop-picker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.sop-picker-controls[hidden] {
+  display: none;
+}
+.sop-picker label {
+  margin: 0;
+  font-weight: 500;
+}
+.sop-picker select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 2rem 0.4rem 0.7rem;
+  font: inherit;
+  color: var(--global-text-color);
+  background: var(--research-surface);
+  border: 1px solid var(--research-line);
+  border-radius: 6px;
+}
+.sop-picker select:focus-visible {
+  outline: 2px solid var(--research-accent);
+  outline-offset: 3px;
+}
 .cv-actions {
   display: flex;
   flex-wrap: wrap;

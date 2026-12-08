@@ -14,4 +14,6 @@ The user explicitly approved `SOP_for_web.pdf` for the public website on Novembe
 
 On November 28, 2026, the user also authorized the full school-specific web SOPs at `/sop/mit/` and `/sop/uiuc/`, and deployment of the current site to `tommix626.github.io`. Copy only the explicitly supplied `*-web-SOP-full.pdf` versions unchanged. The corresponding `*-portal-SOP-1k.pdf` files are submission documents and must not enter this repository or deployment. Run `ruby bin/check-public-site.rb PATH_TO_BUILD` before deployment in addition to the checks below.
 
+On December 8, 2026, the user authorized publishing additional full school SOPs when a short submission version links to them. The verified additions are Cornell, Harvard, Johns Hopkins, NYU, Princeton, and Yale. Check the full PDF’s school heading and faculty section against the short version and publish at its exact linked path; never substitute a short PDF. `_data/sops.json` is the catalogue used by every SOP page’s dropdown and the public-site checks. Keep the general statement first and school names alphabetized. Future additions need the same verification.
+
 Validate with a Jekyll build, al-folio upgrade audits, formatting checks, and browser checks of affected pages. The production base URL is blank because this is a GitHub user site.

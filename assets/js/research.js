@@ -106,4 +106,16 @@
       if (control.tagName === "BUTTON") control.addEventListener("click", () => showResource(control, true));
     });
   });
+  document.querySelectorAll("[data-sop-picker]").forEach((picker) => {
+    const select = picker.querySelector("[data-sop-select]");
+    const link = picker.querySelector("[data-sop-link]");
+    const updateLink = () => {
+      link.href = select.value;
+      link.setAttribute("aria-label", `View statement: ${select.selectedOptions[0].textContent.trim()}`);
+    };
+    select.addEventListener("change", updateLink);
+    window.addEventListener("pageshow", updateLink);
+    updateLink();
+    picker.querySelector(".sop-picker-controls").hidden = false;
+  });
 })();

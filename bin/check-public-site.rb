@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # Run after building to verify public SOP routes and notebook exclusion.
 require "pathname"
+require "json"
 
 root = Pathname.new(__dir__).parent
 destination = Pathname.new(ARGV.fetch(0, "_site")).expand_path(root)
@@ -18,15 +19,34 @@ Dir.glob(destination.join("**/*").to_s).each do |file|
   end
 end
 
-{
-  "sop/index.html" => "/assets/pdf/Xiheng_Tom_Wang_SOP.pdf",
-  "sop/mit/index.html" => "/assets/pdf/sop/mit/MIT-web-SOP-full.pdf",
-  "sop/uiuc/index.html" => "/assets/pdf/sop/uiuc/UIUC-web-SOP-full.pdf"
-}.each do |page, pdf|
+statements = JSON.parse(root.join("_data/sops.json").read)
+urls = statements.map { |statement| statement.fetch("url") }
+pdfs = statements.map { |statement| statement.fetch("pdf") }
+raise "Duplicate SOP destinations" unless urls.uniq == urls && pdfs.uniq == pdfs
+raise "Missing general SOP" unless urls.first == "/sop/"
+
+statements.each do |statement|
+  url, pdf = statement.values_at("url", "pdf")
+  raise "Invalid SOP route: #{url}" unless url.match?(%r{\A/sop/(?:[a-z]+/)?\z})
+  if url != "/sop/"
+    school = url.split("/").last
+    raise "Not a full school SOP: #{pdf}" unless pdf.match?(%r{\A/assets/pdf/sop/#{school}/[A-Za-z_-]+-web-SOP-full\.pdf\z})
+  end
+  page = "#{url.delete_prefix('/')}index.html"
   html = destination.join(page).read
   raise "Missing embedded SOP in #{page}" unless html.include?("data=\"#{pdf}#view=FitH")
   raise "Missing download in #{page}" unless html.include?("download=\"")
   raise "SOP file missing: #{pdf}" unless destination.join(pdf.delete_prefix("/")).binread.start_with?("%PDF-")
+  urls.each do |target|
+    raise "Missing school option in #{page}: #{target}" unless html.include?("value=\"#{target}\"")
+    raise "Missing no-JavaScript school link in #{page}: #{target}" unless html.match?(%r{<noscript>.*?href="#{Regexp.escape(target)}".*?</noscript>}m)
+  end
+  raise "Incorrect selected school in #{page}" unless html.match?(%r{<option\s+value="#{Regexp.escape(url)}"\s+selected})
 end
 
-puts "Public site checks passed: SOP pages and PDFs present; notebook and portal PDFs excluded."
+Dir.glob(destination.join("assets/pdf/sop/**/*.pdf").to_s).each do |file|
+  path = "/#{Pathname.new(file).relative_path_from(destination)}"
+  raise "Unlisted school PDF included: #{path}" unless pdfs.include?(path)
+end
+
+puts "Public site checks passed: #{statements.length} SOP pages, PDFs, and school selectors present; notebook and portal PDFs excluded."

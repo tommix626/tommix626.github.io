@@ -1,5 +1,7 @@
 {% assign sop_pdf_url = page.sop_pdf | relative_url %}
 
+{% include sop-picker.liquid %}
+
 <div class="cv-actions">
   <a class="paper-button" href="{{ sop_pdf_url }}" target="_blank" rel="noopener">Open PDF in a new tab</a>
   <a class="paper-button" href="{{ sop_pdf_url }}" download="{{ page.sop_pdf | split: '/' | last }}">Download PDF</a>

@@ -1,0 +1,47 @@
+[
+  {
+    "label": "General research statement",
+    "url": "/sop/",
+    "pdf": "/assets/pdf/Xiheng_Tom_Wang_SOP.pdf"
+  },
+  {
+    "label": "Cornell",
+    "url": "/sop/cornell/",
+    "pdf": "/assets/pdf/sop/cornell/CORNELL-web-SOP-full.pdf"
+  },
+  {
+    "label": "Harvard",
+    "url": "/sop/harvard/",
+    "pdf": "/assets/pdf/sop/harvard/HARVARD-web-SOP-full.pdf"
+  },
+  {
+    "label": "Johns Hopkins",
+    "url": "/sop/jhu/",
+    "pdf": "/assets/pdf/sop/jhu/JHU-web-SOP-full.pdf"
+  },
+  {
+    "label": "MIT",
+    "url": "/sop/mit/",
+    "pdf": "/assets/pdf/sop/mit/MIT-web-SOP-full.pdf"
+  },
+  {
+    "label": "NYU",
+    "url": "/sop/nyu/",
+    "pdf": "/assets/pdf/sop/nyu/NYU-web-SOP-full.pdf"
+  },
+  {
+    "label": "Princeton",
+    "url": "/sop/princeton/",
+    "pdf": "/assets/pdf/sop/princeton/PRINCETON-web-SOP-full.pdf"
+  },
+  {
+    "label": "UIUC",
+    "url": "/sop/uiuc/",
+    "pdf": "/assets/pdf/sop/uiuc/UIUC-web-SOP-full.pdf"
+  },
+  {
+    "label": "Yale",
+    "url": "/sop/yale/",
+    "pdf": "/assets/pdf/sop/yale/YALE-web-SOP-full.pdf"
+  }
+]
