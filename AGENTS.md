@@ -18,4 +18,6 @@ On December 8, 2026, the user authorized publishing additional full school SOPs 
 
 The December 8 re-export refresh also includes Columbia and UT Austin at `/sop/columbia/` and `/sop/ut-austin/`. Prefer the newest full web PDF in its school folder; the seven refreshed files are named `*-SOP-Full_Web.pdf`. Every school-specific full PDF must include its matching “Why [school]” section and faculty discussion, not just a school header or the general research statement. Preserve the full supplied file unchanged.
 
+On December 9, 2026, the user clarified that near-full two-page portal versions without a full-statement note/link (Stanford and CMU CSD/MLD/LTI) need no separate web upload and count as “only full version exists” in status audits. Brown’s current full portal statement likewise needs no web upload. UC Irvine’s shortened portal TXT explicitly links to `/sop/uci/`; its verified `reference/UC_Irvine-SOP-Full.pdf` is authorized for that page and is preserved unchanged at `assets/pdf/sop/uci/UCI-web-SOP-full.pdf`.
+
 Validate with a Jekyll build, al-folio upgrade audits, formatting checks, and browser checks of affected pages. The production base URL is blank because this is a GitHub user site.
