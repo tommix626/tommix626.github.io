@@ -20,4 +20,6 @@ The December 8 re-export refresh also includes Columbia and UT Austin at `/sop/c
 
 On December 9, 2026, the user clarified that near-full two-page portal versions without a full-statement note/link (Stanford and CMU CSD/MLD/LTI) need no separate web upload and count as “only full version exists” in status audits. Brown’s current full portal statement likewise needs no web upload. UC Irvine’s shortened portal TXT explicitly links to `/sop/uci/`; its verified `reference/UC_Irvine-SOP-Full.pdf` is authorized for that page and is preserved unchanged at `assets/pdf/sop/uci/UCI-web-SOP-full.pdf`.
 
+The later December 9 refresh adds UCLA at `/sop/ucla/`, exactly as linked in its short portal TXT. Publish `12-15-UCLA/UCLA-SOP-Full_Web.pdf` unchanged; its three-page full statement includes the matching UCLA faculty section. USC and Georgia Tech now have full portal statements and need no separate web upload. All 27 schools in the user's checklist now have statements accounted for: 12 full versions on the website and 15 full or near-full versions intended for direct portal use.
+
 Validate with a Jekyll build, al-folio upgrade audits, formatting checks, and browser checks of affected pages. The production base URL is blank because this is a GitHub user site.

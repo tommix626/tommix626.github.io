@@ -45,6 +45,11 @@
     "pdf": "/assets/pdf/sop/uci/UCI-web-SOP-full.pdf"
   },
   {
+    "label": "UCLA",
+    "url": "/sop/ucla/",
+    "pdf": "/assets/pdf/sop/ucla/UCLA-web-SOP-full.pdf"
+  },
+  {
     "label": "UIUC",
     "url": "/sop/uiuc/",
     "pdf": "/assets/pdf/sop/uiuc/UIUC-web-SOP-full.pdf"
