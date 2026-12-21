@@ -26,6 +26,9 @@ I also work with [Daniel Khashabi](https://www.cs.jhu.edu/~danielk/) and [Nichol
 I'm also fortunate to work with [Yoon Kim](https://people.csail.mit.edu/yoonkim/) at MIT CSAIL on
 <a class="research-topic" href="{{ '/research/#rereading-and-memory' | relative_url }}" data-open-dialog="research-note-rereading-and-memory" aria-haspopup="dialog" aria-controls="research-note-rereading-and-memory">improving long-context behavior in linear sequence models</a>.
 
+**Updates:** Our [PipeT](#wang2026pipet) paper has been accepted to **ICLR 2027 (poster)**. I also received an **Honorable Mention** in the
+[CRA Outstanding Undergraduate Researcher Award](https://cra.org/about/awards/outstanding-undergraduate-researcher-award/).
+
 <div class="profile-links">
   <a href="mailto:xwang397@jh.edu">Email</a>
   <a href="{{ '/cv/' | relative_url }}">CV</a>

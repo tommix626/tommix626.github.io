@@ -3,7 +3,7 @@
     "name": "PipeT",
     "path": "/projects/pipet/",
     "topic": "Efficient architectures",
-    "status": "Manuscript · 2026",
+    "status": "ICLR 2027 · Accepted (poster)",
     "image_alt": "Computation blocks staggered toward the upper right, illustrating pipelined processing across token positions.",
     "summary": "Overlapping computation across tokens to make autoregressive generation faster and more memory-efficient.",
     "contribution": "I proposed the architecture and led implementation, experiments, and scaling analyses from 4M to 200M parameters.",
@@ -39,7 +39,7 @@
         "context": "The speed and memory improvements come with a small increase in test loss in this comparison."
       }
     ],
-    "result_note": "Reported manuscript results. Bars start at zero and show normalized ratios, not absolute runtime, memory, or loss. Each metric uses its own scale."
+    "result_note": "Reported paper results. Bars start at zero and show normalized ratios, not absolute runtime, memory, or loss. Each metric uses its own scale."
   },
   "singh2026marformer": {
     "name": "Marformer",

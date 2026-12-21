@@ -22,4 +22,6 @@ I proposed the architecture and led implementation, experiments, and scaling ana
 
 ## Status
 
-This work is a manuscript. The results shown here describe the reported experimental configuration; they should not be read as universal speedups across hardware and model sizes.
+Accepted to ICLR 2027 for poster presentation. [Read the paper on OpenReview](https://openreview.net/forum?id=ORnDqWLo1e).
+
+The results shown here describe the reported experimental configuration; they should not be read as universal speedups across hardware and model sizes.
