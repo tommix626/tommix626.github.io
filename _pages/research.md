@@ -30,7 +30,7 @@ I approach learning as a mathematical modeler: propose a computational mechanism
 <h3 id="{{ note.id }}">{{ note.title }}</h3>
 <p class="paper-meta">{{ note.collaboration }}</p>
 <p>{{ note.description }}</p>
-{% if note.todo %}<p class="draft-todo">[TODO: {{ note.todo }}]</p>{% endif %}
+{% if jekyll.environment == 'development' and note.todo %}<p class="draft-todo">[TODO: {{ note.todo }}]</p>{% endif %}
 {% endfor %}
 
 ### Counterfactual world modeling
@@ -38,3 +38,5 @@ I approach learning as a mathematical modeler: propose a computational mechanism
 With Jason Eisner, I’m exploring models that couple factual and counterfactual trajectories through shared exogenous randomness. Initial work uses a Gaussian process to represent this randomness and studies whether paired counterfactual comparisons can support more efficient learning.
 
 These are ongoing research directions; they are not listed as published papers.
+
+{% include research-questions.liquid %}

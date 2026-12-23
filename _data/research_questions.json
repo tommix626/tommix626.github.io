@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Why don’t humans reward-hack all the time?",
+    "note": "What seems different about human reward-seeking, and where does that intuition break down? I want to make the question more precise before trying to answer it."
+  },
+  {
+    "title": "What can counterfactuals teach a learner?",
+    "note": "I’m interested in comparing what happened with what could have happened under the same circumstances. Can that comparison help an agent learn more from each interaction?"
+  },
+  {
+    "title": "What generalizes from OPD and OPSD?",
+    "note": "If I were tackling a different learning problem, which parts of these methods would I keep? Which ones only make sense in the original setting?"
+  },
+  {
+    "title": "Does grokking have to take so long?",
+    "note": "Finding the right latent structure can feel like a combinatorial search—much like research itself. Can we steer that search? Is the long delay avoidable?"
+  }
+]

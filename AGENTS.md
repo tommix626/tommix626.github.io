@@ -6,7 +6,7 @@ The user's designated working repository is `/Users/xhwang/Desktop/JHU/Personal 
 
 Design principle: minimize the effort visitors need to explore. Put useful context, visual previews, and playable media directly on the page; link to the specific resource or performance rather than making people search an external homepage. Keep keyboard and touch access as convenient as hover. Do not autoplay media before a visitor asks to play it.
 
-Keep the archived notebook outside this repository, generated pages, search data, and the agent edition. The user separately requested a public “Fun things” section at the bottom of the homepage with a few lines about The Egg and puzzle games. Keep those references visible inline. Keep research identity compact and above Selected Projects and Publications. The unfinished research questions and their intro link are temporarily unpublished. Their local archive is outside this repository.
+Keep the archived notebook outside this repository, generated pages, search data, and the agent edition. The user separately requested a public “Fun things” section at the bottom of the homepage with a few lines about The Egg and puzzle games. Keep those references visible inline. Keep research identity compact and above Selected Projects and Publications. The homepage links to the expandable questions at the end of `/research/#questions-heading`. Keep the original drafts and editing notes outside this repository.
 
 Publication entries use inline Abstract and Cite disclosures with direct links to the papers and external project sites. Do not generate separate project overview pages. Plain-language summaries are optional and appear only when a paper has a nonempty `lay_summary`.
 

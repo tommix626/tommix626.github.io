@@ -38,7 +38,7 @@ The homepage keeps the existing three selected entries under **Selected Projects
 
 The archived notebook stays outside this repository and the generated site. The new public **Fun things** section contains only the requested short references to _The Egg_ and puzzle games. Edit the paragraphs at the bottom of `_includes/home-content.md`.
 
-The unfinished research questions are temporarily offline. The draft, expandable template, and homepage snippets are saved locally in `../private-research-questions/`.
+The homepage links to `/research/#questions-heading`. Edit the expandable questions at the end of the research page in `_data/research_questions.json`. Keep the original drafts and editing notes outside the repository.
 
 The homepage body is shared through `_includes/home-content.md`; `_pages/about.md` supplies its page settings. The same content generates `/agents.txt` and `/llms.txt`, served as plain text with privacy guidance first. `/agents/` redirects to `/agents.txt`. Expandable notes and paper cards are included, public links are written out, and media become direct links. The agent edition removes the profile/contact link block, mail/telephone links, ordinary email addresses and North American phone numbers, LinkedIn/CV destinations, portrait markup, and embedded scripts/frames. No private application files are read to generate it.
 

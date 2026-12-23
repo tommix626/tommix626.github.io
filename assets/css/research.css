@@ -326,17 +326,20 @@ figcaption.figure-choices {
 .author-details > summary:hover {
   color: var(--research-accent);
 }
-.paper-details > summary {
+.paper-details > summary,
+.question-note > summary {
   padding: 0.2rem 0;
   display: flex;
   align-items: center;
   gap: 0.55rem;
   list-style: none;
 }
-.paper-details > summary::-webkit-details-marker {
+.paper-details > summary::-webkit-details-marker,
+.question-note > summary::-webkit-details-marker {
   display: none;
 }
-.paper-details > summary::before {
+.paper-details > summary::before,
+.question-note > summary::before {
   content: "";
   width: 0.42rem;
   height: 0.42rem;
@@ -345,7 +348,8 @@ figcaption.figure-choices {
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(-45deg);
 }
-.paper-details[open] > summary::before {
+.paper-details[open] > summary::before,
+.question-note[open] > summary::before {
   transform: translateY(-0.1rem) rotate(45deg);
 }
 .paper-abstract > summary,
@@ -736,16 +740,16 @@ footer.sticky-bottom {
   font-size: 0.9rem;
   color: var(--research-muted);
 }
-.question-section,
 .identity-section {
   padding-top: 0;
   border-top: 0;
+  margin: 0 0 2rem;
 }
 .question-section {
   margin: 2rem 0 1.4rem;
 }
-.identity-section {
-  margin: 0 0 2rem;
+.question-section h2 {
+  scroll-margin-top: 5rem;
 }
 .question-section h2,
 .identity-section h2 {
@@ -754,7 +758,6 @@ footer.sticky-bottom {
 .question-section .personal-aside {
   margin-bottom: 0.55rem;
 }
-.question-list,
 .identity-list {
   margin: 0;
   padding-left: 1.25rem;
@@ -764,14 +767,20 @@ footer.sticky-bottom {
   line-height: 1.5;
 }
 .question-note summary {
-  padding: 0.1rem 0;
   cursor: pointer;
-  display: block;
-  list-style: none;
+  width: fit-content;
   line-height: 1.5;
 }
-.question-note summary::-webkit-details-marker {
-  display: none;
+.question-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+.question-note summary::before {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 0.54em;
+  border-color: var(--research-accent);
 }
 .question-note summary:hover,
 .question-note[open] summary {
@@ -789,7 +798,8 @@ footer.sticky-bottom {
 }
 .question-body {
   max-width: 800px;
-  padding: 0.5rem 0 0.25rem;
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  color: var(--research-muted);
 }
 .question-body p {
   margin-bottom: 0.6rem;
@@ -1267,6 +1277,9 @@ html[data-theme="dark"] .draft-todo {
   .metric-row {
     grid-template-columns: 4.4rem minmax(0, 1fr) 3.5rem;
     gap: 0.4rem;
+  }
+  .question-note > summary {
+    padding-block: 0.625rem;
   }
   .paper-button,
   .paper-details > summary,

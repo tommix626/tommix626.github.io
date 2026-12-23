@@ -14,7 +14,8 @@ learners to discover these strategies for themselves.
 Some topics I'm exploring are
 <a class="research-topic" href="#wang2026pipet" data-open-dialog="interest-wang2026pipet" aria-haspopup="dialog" aria-controls="interest-wang2026pipet">efficient neural architectures</a>,
 <a class="research-topic" href="#singh2026marformer" data-open-dialog="interest-singh2026marformer" aria-haspopup="dialog" aria-controls="interest-singh2026marformer">learning from incomplete information</a>, and
-<a class="research-topic" href="#huang2026speedrunner" data-open-dialog="interest-huang2026speedrunner" aria-haspopup="dialog" aria-controls="interest-huang2026speedrunner">learning reusable skills</a>.
+<a class="research-topic" href="#huang2026speedrunner" data-open-dialog="interest-huang2026speedrunner" aria-haspopup="dialog" aria-controls="interest-huang2026speedrunner">learning reusable skills</a>.<br>
+<a href="{{ '/research/#questions-heading' | relative_url }}">See the questions that haunt me at night&nbsp;→</a>
 
 At Johns Hopkins, I've worked with [Jason Eisner](https://www.cs.jhu.edu/~jason/) for the past three and a half years on
 <a class="research-topic" href="{{ '/research/#preference-rankings' | relative_url }}" data-open-dialog="research-note-preference-rankings" aria-haspopup="dialog" aria-controls="research-note-preference-rankings">models of human and LLM preference rankings</a>,
