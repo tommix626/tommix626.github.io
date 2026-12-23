@@ -6,7 +6,7 @@ The user's designated working repository is `/Users/xhwang/Desktop/JHU/Personal 
 
 Design principle: minimize the effort visitors need to explore. Put useful context, visual previews, and playable media directly on the page; link to the specific resource or performance rather than making people search an external homepage. Keep keyboard and touch access as convenient as hover. Do not autoplay media before a visitor asks to play it.
 
-The notebook and personal-influences content must never be published, including in Git history, generated pages, search data, or the agent edition. Its private archive is outside this repository. Keep research questions and research identity compact and above Selected Projects and Publications; public research questions live separately in `_data/research_questions.json`.
+The notebook and personal-influences content must never be published, including in Git history, generated pages, search data, or the agent edition. Its private archive is outside this repository. Keep research identity compact and above Selected Projects and Publications. The unfinished research questions and their intro link are temporarily unpublished. Their local archive is outside this repository.
 
 The homepage body lives in `_includes/home-content.md` and also generates `/agents.txt` and `/llms.txt`. Keep those endpoints as plain text with the privacy guidance first. Preserve contact redaction in `_includes/agent-profile.liquid`; run `ruby -rbundler/setup bin/check-agent-text.rb PATH_TO_BUILD` after changing shared content or the filter. The agent edition is not an access-control mechanism for other public pages or the user-supplied CV.
 

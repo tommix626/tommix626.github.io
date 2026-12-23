@@ -16,8 +16,6 @@ A personal academic site based on [al-folio v1.2](https://github.com/alshedivat/
 | Longer project explanations                               | `_projects/`                                          |
 | Paper images, GIFs, or short videos                       | `assets/img/publication_preview/`                     |
 | Site identity and settings                                | `_config.yml`                                         |
-| Public research questions                                 | `_data/research_questions.json`                       |
-| Expandable homepage questions                             | `_includes/research-questions.liquid`                 |
 | Compact homepage research identity                        | `_includes/research-identity.liquid`                  |
 | Agent privacy guidance                                    | `_includes/agent-guidance.txt`                        |
 | Agent text rendering and contact filtering                | `_includes/agent-profile.liquid`                      |
@@ -36,7 +34,9 @@ For coverage audits, the user counts near-full two-page versions without a full-
 
 The homepage keeps the existing three selected entries under **Selected Projects and Publications**. **See all** opens the full list, including CrossWeave and the logical-insufficiency report. Public paper PDFs go in `assets/papers/`; the supplied report is preserved unchanged at `assets/papers/when-llms-know-they-dont.pdf`. The five-year research agenda has deliberately been left out. The opening biography is reserved for Tom's own edits. Visible research TODOs remain draft markers.
 
-The notebook and personal-influences section are private and excluded entirely from this repository and generated site. A local archive is kept outside the repository. Do not reintroduce their contents through pages, search data, Git history, or the agent edition. The homepage's public research questions are maintained separately in `_data/research_questions.json`.
+The notebook and personal-influences section are private and excluded entirely from this repository and generated site. A local archive is kept outside the repository. Do not reintroduce their contents through pages, search data, Git history, or the agent edition.
+
+The unfinished research questions are temporarily offline. The draft, expandable template, and homepage snippets are saved locally in `../private-research-questions/`.
 
 The homepage body is shared through `_includes/home-content.md`; `_pages/about.md` supplies its page settings. The same content generates `/agents.txt` and `/llms.txt`, served as plain text with privacy guidance first. `/agents/` redirects to `/agents.txt`. Expandable notes and paper cards are included, public links are written out, and media become direct links. The agent edition removes the profile/contact link block, mail/telephone links, ordinary email addresses and North American phone numbers, LinkedIn/CV destinations, portrait markup, and embedded scripts/frames. No private application files are read to generate it.
 

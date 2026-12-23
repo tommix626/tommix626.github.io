@@ -23,7 +23,7 @@ verify(!text.match?(/<(?:a|img|iframe|script|html|head|body)\b/i), "HTML leaked 
 verify(!text.match?(/mailto:|tel:|linkedin\.com|\/cv\/|\/assets\/pdf\/|xiheng-tom-wang\.jpg/i), "Private destination leaked")
 verify(text.include?("[contact detail omitted]"), "Expected contact omission marker missing")
 [
-  "With gratitude", "Questions that keep me up at night", "My research identity",
+  "With gratitude", "My research identity",
   "Projects and Publications", "Let’s talk research.",
   "Transformers are slow at generating text.", "Real decisions are made under incomplete information.",
   "https://openreview.net/forum?id=ORnDqWLo1e",

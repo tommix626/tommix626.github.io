@@ -15,7 +15,6 @@ Some topics I'm exploring are
 <a class="research-topic" href="#wang2026pipet" data-open-dialog="interest-wang2026pipet" aria-haspopup="dialog" aria-controls="interest-wang2026pipet">efficient neural architectures</a>,
 <a class="research-topic" href="#singh2026marformer" data-open-dialog="interest-singh2026marformer" aria-haspopup="dialog" aria-controls="interest-singh2026marformer">learning from incomplete information</a>, and
 <a class="research-topic" href="#huang2026speedrunner" data-open-dialog="interest-huang2026speedrunner" aria-haspopup="dialog" aria-controls="interest-huang2026speedrunner">learning reusable skills</a>.
-Alongside these projects, I'm thinking more informally about a few [open questions](#questions-heading).
 
 At Johns Hopkins, I've worked with [Jason Eisner](https://www.cs.jhu.edu/~jason/) for the past three and a half years on
 <a class="research-topic" href="{{ '/research/#preference-rankings' | relative_url }}" data-open-dialog="research-note-preference-rankings" aria-haspopup="dialog" aria-controls="research-note-preference-rankings">models of human and LLM preference rankings</a>,
@@ -38,8 +37,6 @@ I'm also fortunate to work with [Yoon Kim](https://people.csail.mit.edu/yoonkim/
 </div>
 
 {% include acknowledgments.liquid %}
-
-{% include research-questions.liquid %}
 
 {% include research-identity.liquid %}
 
