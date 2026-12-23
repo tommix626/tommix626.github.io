@@ -27,6 +27,7 @@ I'm also fortunate to work with [Yoon Kim](https://people.csail.mit.edu/yoonkim/
 
 **Updates:** Our [PipeT](#wang2026pipet) paper has been accepted to **ICLR 2027 (poster)**. I also received an **Honorable Mention** in the
 [CRA Outstanding Undergraduate Researcher Award](https://cra.org/about/awards/outstanding-undergraduate-researcher-award/).
+{: .home-updates}
 
 <div class="profile-links">
   <a href="mailto:xwang397@jh.edu">Email</a>

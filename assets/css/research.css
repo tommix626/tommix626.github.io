@@ -47,6 +47,20 @@ body {
 .clearfix > p {
   max-width: 880px;
 }
+.home-updates {
+  clear: both;
+  margin-block: 1.4rem;
+  padding: 0.8rem 1rem;
+  border-inline-start: 3px solid var(--research-accent);
+  border-radius: 6px;
+  background-color: var(--research-soft);
+  background-color: color-mix(in srgb, var(--research-accent) 9%, var(--research-surface));
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.home-updates > strong:first-child {
+  color: var(--research-accent);
+}
 .profile-links {
   clear: both;
   display: flex;
