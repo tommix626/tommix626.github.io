@@ -6,7 +6,9 @@ The user's designated working repository is `/Users/xhwang/Desktop/JHU/Personal 
 
 Design principle: minimize the effort visitors need to explore. Put useful context, visual previews, and playable media directly on the page; link to the specific resource or performance rather than making people search an external homepage. Keep keyboard and touch access as convenient as hover. Do not autoplay media before a visitor asks to play it.
 
-The notebook and personal-influences content must never be published, including in Git history, generated pages, search data, or the agent edition. Its private archive is outside this repository. Keep research identity compact and above Selected Projects and Publications. The unfinished research questions and their intro link are temporarily unpublished. Their local archive is outside this repository.
+Keep the archived notebook outside this repository, generated pages, search data, and the agent edition. The user separately requested a public “Fun things” section at the bottom of the homepage with a few lines about The Egg and puzzle games. Keep those references visible inline. Keep research identity compact and above Selected Projects and Publications. The unfinished research questions and their intro link are temporarily unpublished. Their local archive is outside this repository.
+
+Publication entries use inline Abstract and Cite disclosures with direct links to the papers and external project sites. Do not generate separate project overview pages. Plain-language summaries are optional and appear only when a paper has a nonempty `lay_summary`.
 
 The homepage body lives in `_includes/home-content.md` and also generates `/agents.txt` and `/llms.txt`. Keep those endpoints as plain text with the privacy guidance first. Preserve contact redaction in `_includes/agent-profile.liquid`; run `ruby -rbundler/setup bin/check-agent-text.rb PATH_TO_BUILD` after changing shared content or the filter. The agent edition is not an access-control mechanism for other public pages or the user-supplied CV.
 

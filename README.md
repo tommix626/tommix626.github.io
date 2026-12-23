@@ -1,26 +1,27 @@
 # Xiheng Tom Wang — academic website
 
-A personal academic site based on [al-folio v1.2](https://github.com/alshedivat/al-folio/releases/tag/v1.2), with publication summaries, citations, and project pages. The theme runtime is supplied by the gems pinned in `Gemfile.lock`.
+A personal academic site based on [al-folio v1.2](https://github.com/alshedivat/al-folio/releases/tag/v1.2), with expandable abstracts, citations, and direct paper links. The theme runtime is supplied by the gems pinned in `Gemfile.lock`.
 
 ## Regular updates
 
-| What to change                                            | File                                                  |
-| --------------------------------------------------------- | ----------------------------------------------------- |
-| Introduction, section order, and contact                  | `_includes/home-content.md`                           |
-| Research directions and ongoing work                      | `_pages/research.md`                                  |
-| CV page and downloadable PDF                              | `_pages/cv.md`, `assets/pdf/Xiheng_Tom_Wang_CV.pdf`   |
-| SOP page and downloadable PDF                             | `_pages/sop.md`, `assets/pdf/Xiheng_Tom_Wang_SOP.pdf` |
-| Paper metadata, authors, links, and selected status       | `_bibliography/papers.bib`                            |
-| Paper summaries, contributions, and interactive snapshots | `_data/research.json`                                 |
-| Intro topic cards: abstracts, links, and figures          | `_data/interest_cards.json`                           |
-| Longer project explanations                               | `_projects/`                                          |
-| Paper images, GIFs, or short videos                       | `assets/img/publication_preview/`                     |
-| Site identity and settings                                | `_config.yml`                                         |
-| Compact homepage research identity                        | `_includes/research-identity.liquid`                  |
-| Agent privacy guidance                                    | `_includes/agent-guidance.txt`                        |
-| Agent text rendering and contact filtering                | `_includes/agent-profile.liquid`                      |
+| What to change                                                | File                                                  |
+| ------------------------------------------------------------- | ----------------------------------------------------- |
+| Introduction, section order, contact, and Fun things          | `_includes/home-content.md`                           |
+| Research directions and ongoing work                          | `_pages/research.md`                                  |
+| CV page and downloadable PDF                                  | `_pages/cv.md`, `assets/pdf/Xiheng_Tom_Wang_CV.pdf`   |
+| SOP page and downloadable PDF                                 | `_pages/sop.md`, `assets/pdf/Xiheng_Tom_Wang_SOP.pdf` |
+| Paper metadata, authors, and selected status                  | `_bibliography/papers.bib`                            |
+| Paper abstracts, links, and optional plain-language summaries | `_data/research.json`                                 |
+| Intro topic cards, authors, and figures                       | `_data/interest_cards.json`                           |
+| Paper images, GIFs, or short videos                           | `assets/img/publication_preview/`                     |
+| Site identity and settings                                    | `_config.yml`                                         |
+| Compact homepage research identity                            | `_includes/research-identity.liquid`                  |
+| Agent privacy guidance                                        | `_includes/agent-guidance.txt`                        |
+| Agent text rendering and contact filtering                    | `_includes/agent-profile.liquid`                      |
 
-To add a paper, give it a unique BibTeX key, add a matching entry in `_data/research.json`, and create its project page in `_projects`. Set `selected = {true}` to include it on the homepage. Use the existing entries as examples. Publication status is explicit: manuscript, preprint, or a named published venue.
+To add a paper, give it a unique BibTeX key and add the matching entry in `_data/research.json`. Set `selected = {true}` in the bibliography to include it on the homepage. In the data, put the full abstract in an array of paragraphs under `abstract`. List resources in `links`, with the primary paper first. Titles and thumbnails open that first URL. External resources appear as buttons and local PDFs as direct text links. No separate project page is needed.
+
+To add a plain-language explanation later, set `"lay_summary": "Your text here."` on that paper in `_data/research.json`. A separate disclosure will appear below Abstract. Leave the field out or empty to hide it.
 
 The CV tab displays the PDF supplied by Tom for the website, unchanged, with open and download links and a fallback for browsers without embedded PDF support. To update it, replace `assets/pdf/Xiheng_Tom_Wang_CV.pdf` with the new PDF using the same filename. The page and all CV links will continue to work; there is no separate HTML CV to maintain.
 
@@ -34,7 +35,7 @@ For coverage audits, the user counts near-full two-page versions without a full-
 
 The homepage keeps the existing three selected entries under **Selected Projects and Publications**. **See all** opens the full list, including CrossWeave and the logical-insufficiency report. Public paper PDFs go in `assets/papers/`; the supplied report is preserved unchanged at `assets/papers/when-llms-know-they-dont.pdf`. The five-year research agenda has deliberately been left out. The opening biography is reserved for Tom's own edits. Visible research TODOs remain draft markers.
 
-The notebook and personal-influences section are private and excluded entirely from this repository and generated site. A local archive is kept outside the repository. Do not reintroduce their contents through pages, search data, Git history, or the agent edition.
+The archived notebook stays outside this repository and the generated site. The new public **Fun things** section contains only the requested short references to _The Egg_ and puzzle games. Edit the paragraphs at the bottom of `_includes/home-content.md`.
 
 The unfinished research questions are temporarily offline. The draft, expandable template, and homepage snippets are saved locally in `../private-research-questions/`.
 
@@ -44,11 +45,11 @@ These are filtered public reading copies, not an access-control system. The huma
 
 Design rule: make exploration take as little effort as possible. Provide useful context, figures, and direct source links on the page. Interactions must support keyboard and touch access. The portrait is `assets/img/xiheng-tom-wang.jpg`.
 
-Research snapshot buttons and popups are off by default. To enable one later, add `"show_snapshot": true` to that paper in `_data/research.json`. In the research data, `metrics` creates a switchable result comparison and `steps` creates a conceptual walkthrough on project pages. These widgets can be extended in `_includes/research-widget.liquid`. Supply the experimental setting, baseline, and unit for quantitative comparisons; do not silently mix settings or invent missing measurements. All current bars represent normalized ratios.
+Research snapshots are off by default. Add `"show_snapshot": true` to a paper in `_data/research.json` to enable an inline disclosure. The optional `metrics` and `steps` fields feed `_includes/research-widget.liquid`.
 
-The introduction's topic links open separate paper cards, rendered by `_includes/interest-cards.liquid`. Update their authors, full abstracts, resource links, and figure captions in `_data/interest_cards.json`; short summaries and equal-contribution notes reuse `_data/research.json`. Keep author names and order aligned with `_bibliography/papers.bib`; `self: true` bolds Tom's name in cards, while `scholar.first_name` in `_config.yml` records his name variants for the publication list. Set `equal_contribution: true` and `equal_contribution_count` in the research data to mark the first N authors with asterisks in both places, explained directly below the author line. The count defaults to three. Use `author_order_note` for other ordering conventions; CrossWeave retains its published order with an alphabetical student-author note. The links fall back to the corresponding publication entry without JavaScript. Cards support keyboard activation, Escape, backdrop dismissal, and full-size figure links. They do not enable the publication-list snapshot buttons.
+The introduction's topic links open separate paper cards, rendered by `_includes/interest-cards.liquid`. Update authors, figures, and captions in `_data/interest_cards.json`. The cards and publication list share abstracts, links, and author notes in `_data/research.json`. Keep author names and order aligned with `_bibliography/papers.bib`; `self: true` bolds Tom's name in cards, while `scholar.first_name` in `_config.yml` records his name variants for the publication list. Set `equal_contribution: true` and `equal_contribution_count` in the research data to mark the first N authors with asterisks in both places, explained directly below the author line. The count defaults to three. Use `author_order_note` for other ordering conventions; CrossWeave retains its published order with an alphabetical student-author note. The links fall back to the corresponding publication entry without JavaScript. Cards support keyboard activation, Escape, backdrop dismissal, and full-size figure links.
 
-Card figures in `assets/img/paper_figures/` are reproduced from Tom's coauthored projects: PipeT's quality–latency plot from its public project page, Marformer's architecture from Figure 2a of arXiv:2610.12379v1, and SpeedRunner's cost–performance plot from Figure 1 of arXiv:2608.11338v1. Each card links its figure and abstract sources. Abstract wording is preserved with paragraph breaks and plain-text mathematical notation for readability. The logical-insufficiency project page also shows Figure 1 from the supplied report, with a link to its original PDF page. The introductory interests were informed by Tom's SOP; the private PDF is not part of the repository.
+Card figures in `assets/img/paper_figures/` are reproduced from Tom's coauthored projects: PipeT's quality–latency plot from its public project page, Marformer's architecture from Figure 2a of arXiv:2610.12379v1, and SpeedRunner's cost–performance plot from Figure 1 of arXiv:2608.11338v1. Each card links its figure and abstract sources. Abstract wording is preserved with paragraph breaks and plain-text mathematical notation for readability. The introductory interests were informed by Tom's SOP; the private PDF is not part of the repository.
 
 To replace a thumbnail, change the paper's `preview` field to a filename. SVG, PNG, JPEG, and GIF render as images. MP4 and WebM render with video controls. Prefer a short controlled video when motion is sustained. Add descriptive `image_alt` text in the research data. Publication-list thumbnails are conceptual illustrations; the intro cards use the sourced paper figures described above.
 
@@ -90,7 +91,7 @@ bundle exec al-folio upgrade overrides audit --fail-on-stale
 After theme dependency updates, review the two intentional overrides:
 
 - `_layouts/default.liquid` adds site CSS, JavaScript, and a skip link.
-- `_layouts/bib.liquid` supplies the paper list and accessible native dialogs.
+- `_layouts/bib.liquid` supplies the paper list, abstracts, and citations.
 
 Use `bundle exec al-folio upgrade overrides diff PATH` to compare each with the installed theme. Acknowledge only after reviewing with `bundle exec al-folio upgrade overrides accept PATH`. The remaining custom layouts and includes are site-owned. Theme boundary documentation is preserved in `docs/`.
 

@@ -56,6 +56,19 @@ I'm also fortunate to work with [Yoon Kim](https://people.csail.mit.edu/yoonkim/
   </p>
 </section>
 
+<section class="fun-things" aria-labelledby="fun-heading">
+  <h2 id="fun-heading">Fun things</h2>
+  <p>
+    Andy Weir’s <a href="https://galactanet.com/oneoff/theegg.html"><em>The Egg</em></a> left me wondering how I’d treat a stranger if I knew
+    I’d live through the same encounter from their side someday.
+  </p>
+  <p>
+    My favorite moment in a puzzle game is realizing, “Wait, I could’ve done that an hour ago!” I love
+    <a href="https://www.mobiusdigitalgames.com/outer-wilds.html"><em>Outer Wilds</em></a>,
+    <a href="https://braid-game.com/"><em>Braid</em></a>, and <a href="https://the-witness.net/"><em>The Witness</em></a> for that feeling.
+  </p>
+</section>
+
 {% include interest-cards.liquid %}
 
 {% include research-notes.liquid %}

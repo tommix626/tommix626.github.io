@@ -1,6 +1,7 @@
 ---
 ---
 {% assign research = site.data.research[entry.key] %}
+{% assign paper_url = research.links.first.url | relative_url %}
 <article class="paper-entry" id="{{ entry.key }}">
   {% if entry.preview %}
     {% assign extension = entry.preview | split: '.' | last | downcase %}
@@ -11,7 +12,7 @@
         </video>
       </div>
     {% else %}
-      <a class="paper-visual" href="{{ research.path | relative_url }}" aria-label="Explore {{ research.name | escape }}">
+      <a class="paper-visual" href="{{ paper_url | escape }}" aria-label="Read {{ research.name | escape }}">
         <img
           src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
           alt="{{ research.image_alt | escape }}"
@@ -28,7 +29,7 @@
       {%- if research.topic %} · {{ research.topic }}{% endif %}
     </p>
     <h3 class="paper-title">
-      <a href="{{ research.path | relative_url }}">{{ entry.title }}</a>
+      <a href="{{ paper_url | escape }}">{{ entry.title }}</a>
     </h3>
     {% assign author_count = entry.author_array | size %}
     {% assign equal_contribution_count = research.equal_contribution_count | default: 3 %}
@@ -63,30 +64,26 @@
     {% if research.author_order_note %}
       <p class="contribution-note">{{ research.author_order_note }}</p>
     {% endif %}
-    <p class="paper-summary">{{ research.summary }}</p>
-    <div class="paper-links">
-      <a class="paper-button" href="{{ research.path | relative_url }}">Project</a>
-      {% if entry.arxiv -%}
-        <a class="paper-button" href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
-      {%- endif %}
-      {% if entry.pdf -%}
-        {% assign pdf_first_character = entry.pdf | slice: 0 %}
-        <a class="paper-button" href="{% if pdf_first_character == '/' %}{{ entry.pdf | relative_url }}{% else %}{{ entry.pdf }}{% endif %}">Paper</a>
-      {%- endif %}
-      {% if entry.doi -%}
-        <a class="paper-button" href="https://doi.org/{{ entry.doi }}">DOI</a>
-      {%- endif %}
-      {% if research.show_snapshot %}
-        <button class="paper-button snapshot-button" type="button" data-open-dialog="snapshot-{{ entry.key }}">Research snapshot</button>
-      {% endif %}
-    </div>
-    <details class="paper-details">
-      <summary>Summary & my contribution</summary>
-      <div class="details-body">
-        <p>{{ entry.abstract }}</p>
-        <p><strong>My contribution.</strong> {{ research.contribution }}</p>
-      </div>
-    </details>
+    {% include paper-links.liquid paper=research %}
+    {% if research.abstract.size > 0 %}
+      <details class="paper-details paper-abstract">
+        <summary>Abstract</summary>
+        <div class="details-body">
+          {% for paragraph in research.abstract %}
+            <p>{{ paragraph | escape }}</p>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+    {% assign lay_summary = research.lay_summary | strip %}
+    {% if lay_summary != '' %}
+      <details class="paper-details">
+        <summary>Plain-language summary</summary>
+        <div class="details-body">
+          <p>{{ lay_summary | escape | newline_to_br }}</p>
+        </div>
+      </details>
+    {% endif %}
     <details class="paper-details">
       <summary>Cite</summary>
       <div class="details-body">
@@ -94,18 +91,11 @@
         <button type="button" class="paper-button" data-copy-citation>Copy citation</button><span class="copy-status" role="status"></span>
       </div>
     </details>
+    {% if research.show_snapshot %}
+      <details class="paper-details">
+        <summary>Research snapshot</summary>
+        {% include research-widget.liquid research=research %}
+      </details>
+    {% endif %}
   </div>
-  {% if research.show_snapshot %}
-    <dialog class="research-dialog" id="snapshot-{{ entry.key }}" aria-labelledby="snapshot-title-{{ entry.key }}">
-      <div class="dialog-top">
-        <span class="paper-meta">Research snapshot · {{ entry.year }}</span
-        ><button type="button" class="paper-button" data-close-dialog>Close</button>
-      </div>
-      <h2 id="snapshot-title-{{ entry.key }}">{{ research.name }}</h2>
-      <p>{{ research.summary }}</p>
-      {% include research-widget.liquid research=research %}
-      <p class="dialog-contribution"><strong>My contribution.</strong> {{ research.contribution }}</p>
-      <a href="{{ research.path | relative_url }}">Read the project overview</a>
-    </dialog>
-  {% endif %}
 </article>

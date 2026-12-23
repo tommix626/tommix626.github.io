@@ -29,13 +29,7 @@
         * Equal contribution{% if research.random_author_order %}; author order determined randomly{% endif %}.
       </p>
     {% endif %}
-    <p class="paper-summary"><strong>In brief.</strong> {{ research.summary }}</p>
-    <div class="paper-links" aria-label="{{ research.name }} resources">
-      {% for link in card.links %}
-        <a class="paper-button" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
-      {% endfor %}
-      <a class="paper-button" href="#{{ card.paper_key }}" data-close-dialog>View selected entry</a>
-    </div>
+    {% include paper-links.liquid paper=research %}
     <figure class="interest-figure">
       <a href="{{ card.figure.path | relative_url }}" target="_blank" rel="noopener" aria-label="View {{ research.name }} figure at full size">
         <img
@@ -53,7 +47,7 @@
     </figure>
     <h3>Abstract</h3>
     <div class="interest-abstract">
-      {% for paragraph in card.abstract %}
+      {% for paragraph in research.abstract %}
         <p>{{ paragraph | escape }}</p>
       {% endfor %}
     </div>

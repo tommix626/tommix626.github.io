@@ -99,9 +99,6 @@ external_sources: []
 newsletter:
   enabled: false
   endpoint:
-collections:
-  projects:
-    output: true
 markdown: kramdown
 highlighter: rouge
 kramdown:

@@ -11,21 +11,15 @@ I approach learning as a mathematical modeler: propose a computational mechanism
 
 ## How much computation must be sequential?
 
-**PipeT** studies how overlapping work across tokens and layers can accelerate autoregressive generation. More broadly, I’m interested in what earlier computation can prepare so that later predictions require less sequential work.
-
-[Explore PipeT]({{ '/projects/pipet/' | relative_url }})
+**[PipeT]({{ site.data.research.wang2026pipet.links.first.url }})** studies how overlapping work across tokens and layers can accelerate autoregressive generation. More broadly, I’m interested in what earlier computation can prepare so that later predictions require less sequential work.
 
 ## What should a learner observe next?
 
-**Marformer** predicts distributions over missing information from partial observations. In **AnnotationArena**, I’m exploring how these predictions can inform the choice of which annotation to acquire next, taking its cost and expected value into account.
-
-[Explore Marformer]({{ '/projects/marformer/' | relative_url }})
+**[Marformer]({{ site.data.research.singh2026marformer.links.first.url }})** predicts distributions over missing information from partial observations. In **AnnotationArena**, I’m exploring how these predictions can inform the choice of which annotation to acquire next, taking its cost and expected value into account.
 
 ## How can experience become reusable computation?
 
-**SpeedRunner** studies agents that turn interaction histories into executable skills. I’m interested in how such abstractions reduce repeated reasoning, and in what lets an agent keep discovering better strategies as its experience grows.
-
-[Explore SpeedRunner]({{ '/projects/speedrunner/' | relative_url }})
+**[SpeedRunner]({{ site.data.research.huang2026speedrunner.links.first.url }})** studies agents that turn interaction histories into executable skills. I’m interested in how such abstractions reduce repeated reasoning, and in what lets an agent keep discovering better strategies as its experience grows.
 
 <hr>
 

@@ -1,0 +1,9 @@
+<div class="paper-links" aria-label="{{ include.paper.name | escape }} resources">
+  {% for link in include.paper.links %}
+    {% if link.url contains '://' %}
+      <a class="paper-button" href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }}</a>
+    {% else %}
+      <a href="{{ link.url | relative_url | escape }}">Read {{ link.label | escape }}</a>
+    {% endif %}
+  {% endfor %}
+</div>
