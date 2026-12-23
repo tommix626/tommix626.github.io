@@ -81,6 +81,56 @@
     });
   });
 
+  document.querySelectorAll(".paper-figures").forEach((gallery) => {
+    const stage = gallery.querySelector(".figure-stage");
+    const images = [...stage.querySelectorAll("img")];
+    const links = [...gallery.querySelectorAll("figcaption a")];
+    const dialog = gallery.querySelector("dialog");
+    const slides = [...dialog.querySelectorAll(".figure-slides > div")];
+    const tabs = [...dialog.querySelectorAll(".figure-choices button")];
+    let current = 0;
+
+    function preview(index) {
+      if (current === index) return;
+      current = index;
+      stage.href = links[index].href;
+      images.forEach((image, i) => {
+        image.setAttribute("aria-hidden", String(i !== index));
+        links[i].setAttribute("aria-current", String(i === index));
+      });
+    }
+
+    function enlarge(index) {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-pressed", String(i === index));
+        slides[i].setAttribute("aria-hidden", String(i !== index));
+      });
+    }
+
+    // A tap opens the default view. Moving the mouse over the image previews the method.
+    const alternate = images.length > 1 ? 1 : 0;
+    function bindPreview(target, index) {
+      target.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "mouse") {
+          preview(event.target.closest("svg") ? 0 : index);
+        }
+      });
+      target.addEventListener("pointerleave", () => preview(0));
+      target.addEventListener("focus", () => {
+        if (target.matches(":focus-visible")) preview(index);
+      });
+      target.addEventListener("blur", () => preview(0));
+    }
+    bindPreview(stage, alternate);
+    stage.addEventListener("click", () => enlarge(current));
+    dialog.addEventListener("close", () => preview(0));
+    links.forEach((link, i) => {
+      bindPreview(link, i);
+      link.addEventListener("click", () => enlarge(i));
+      tabs[i].addEventListener("click", () => enlarge(i));
+    });
+  });
+
   document.querySelectorAll("[data-resource-browser]").forEach((browser) => {
     const controls = [...browser.querySelectorAll("[data-resource-select]")];
     const showResource = (control, announce = false) => {

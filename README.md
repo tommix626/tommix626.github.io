@@ -13,13 +13,14 @@ A personal academic site based on [al-folio v1.2](https://github.com/alshedivat/
 | Paper metadata, authors, and selected status                  | `_bibliography/papers.bib`                            |
 | Paper abstracts, links, and optional plain-language summaries | `_data/research.json`                                 |
 | Intro topic cards, authors, and figures                       | `_data/interest_cards.json`                           |
-| Paper images, GIFs, or short videos                           | `assets/img/publication_preview/`                     |
+| Publication figures                                           | `assets/img/paper_figures/`                           |
+| Single previews, GIFs, or short videos                        | `assets/img/publication_preview/`                     |
 | Site identity and settings                                    | `_config.yml`                                         |
 | Compact homepage research identity                            | `_includes/research-identity.liquid`                  |
 | Agent privacy guidance                                        | `_includes/agent-guidance.txt`                        |
 | Agent text rendering and contact filtering                    | `_includes/agent-profile.liquid`                      |
 
-To add a paper, give it a unique BibTeX key and add the matching entry in `_data/research.json`. Set `selected = {true}` in the bibliography to include it on the homepage. In the data, put the full abstract in an array of paragraphs under `abstract`. List resources in `links`, with the primary paper first. Titles and thumbnails open that first URL. External resources appear as buttons and local PDFs as direct text links. No separate project page is needed.
+To add a paper, give it a unique BibTeX key and add the matching entry in `_data/research.json`. Set `selected = {true}` in the bibliography to include it on the homepage. In the data, put the full abstract in an array of paragraphs under `abstract`. List resources in `links`, with the primary paper first. The paper title opens that first URL. External resources appear as buttons and local PDFs as direct text links. No separate project page is needed.
 
 To add a plain-language explanation later, set `"lay_summary": "Your text here."` on that paper in `_data/research.json`. A separate disclosure will appear below Abstract. Leave the field out or empty to hide it.
 
@@ -51,7 +52,11 @@ The introduction's topic links open separate paper cards, rendered by `_includes
 
 Card figures in `assets/img/paper_figures/` are reproduced from Tom's coauthored projects: PipeT's quality–latency plot from its public project page, Marformer's architecture from Figure 2a of arXiv:2610.12379v1, and SpeedRunner's cost–performance plot from Figure 1 of arXiv:2608.11338v1. Each card links its figure and abstract sources. Abstract wording is preserved with paragraph breaks and plain-text mathematical notation for readability. The introductory interests were informed by Tom's SOP; the private PDF is not part of the repository.
 
-To replace a thumbnail, change the paper's `preview` field to a filename. SVG, PNG, JPEG, and GIF render as images. MP4 and WebM render with video controls. Prefer a short controlled video when motion is sustained. Add descriptive `image_alt` text in the research data. Publication-list thumbnails are conceptual illustrations; the intro cards use the sourced paper figures described above.
+Publication entries use the `figures` array in `_data/research.json`. Give each view a short `label`, a `file` in `assets/img/paper_figures/`, descriptive `alt` text, and a `caption` that includes the paper’s figure number. The first view appears by default and the second on hover or keyboard focus. Selecting a label opens that figure directly. Both views are available in the enlarged viewer.
+
+The publication list pairs PipeT Figures 1 and 10, Marformer Figures 1 and 2, SpeedRunner Figures 1 and 2, CrossWeave Figures 1a and 1b, and Figures 2 and 1 from the logical insufficiency report.
+
+For a single preview, omit `figures`, set the BibTeX `preview` field to a filename in `assets/img/publication_preview/`, and add `image_alt` in the research data. SVG, PNG, JPEG, and GIF render as images. MP4 and WebM render with video controls. Prefer a short controlled video when motion is sustained.
 
 ## Local preview
 

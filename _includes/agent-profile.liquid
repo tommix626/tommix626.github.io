@@ -23,6 +23,7 @@
   | regex_replace: '<dialog\b[^>]*id="music-player"[^>]*>[\s\S]*?</dialog>', ''
   | regex_replace: '<a\b[^>]*data-close-dialog[^>]*>[\s\S]*?</a>', ''
   | regex_replace: '<a\b[^>]*class="paper-visual"[^>]*>[\s\S]*?</a>', ''
+  | regex_replace: '<figure\b[^>]*class="paper-figures"[^>]*>[\s\S]*?</figure>', ''
   | regex_replace: '<h3>Abstract</h3>\s*<div class="interest-abstract">[\s\S]*?</div>', ''
   | regex_replace: '<button\b[^>]*data-play-video="([A-Za-z0-9_-]{11})"[^>]*data-video-title="([^"]+)"[^>]*>[\s\S]*?</button>',
     '\2 (https://www.youtube.com/watch?v=\1)'

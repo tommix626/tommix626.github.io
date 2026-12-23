@@ -3,7 +3,9 @@
 {% assign research = site.data.research[entry.key] %}
 {% assign paper_url = research.links.first.url | relative_url %}
 <article class="paper-entry" id="{{ entry.key }}">
-  {% if entry.preview %}
+  {% if research.figures.size > 0 %}
+    {% include paper-figures.liquid paper=research key=entry.key %}
+  {% elsif entry.preview %}
     {% assign extension = entry.preview | split: '.' | last | downcase %}
     {% if extension == 'mp4' or extension == 'webm' %}
       <div class="paper-visual">

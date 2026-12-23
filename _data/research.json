@@ -3,7 +3,20 @@
     "name": "PipeT",
     "topic": "Efficient architectures",
     "status": "ICLR 2027 · Accepted (poster)",
-    "image_alt": "Computation blocks staggered toward the upper right, illustrating pipelined processing across token positions.",
+    "figures": [
+      {
+        "label": "Timeline",
+        "file": "pipet-timeline.png",
+        "alt": "Diagonal streams move up through the layers as time advances to the right. Several tokens are in flight at once.",
+        "caption": "Figure 1. PipeT starts work on the next token while earlier tokens are still moving through the network."
+      },
+      {
+        "label": "Schedules",
+        "file": "pipet-schedules.png",
+        "alt": "Three grids compare the timing of layer updates in a standard Transformer and in PipeT with local or global stalling.",
+        "caption": "Figure 10. Local stalling delays the start of new streams. Global stalling pauses other streams while one advances."
+      }
+    ],
     "links": [
       {
         "label": "OpenReview",
@@ -56,7 +69,20 @@
     "name": "Marformer",
     "topic": "Learning from partial information",
     "status": "Preprint · arXiv · 2026",
-    "image_alt": "Observed and missing variables connected to a predicted distribution.",
+    "figures": [
+      {
+        "label": "Missing variables",
+        "file": "marformer-missing.png",
+        "alt": "Black nodes are observed and hollow nodes are missing. Blue marks training targets and red marks test targets.",
+        "caption": "Figure 1. We can train on all the observed values jointly or mask some and predict them from the rest. At test time we predict the missing values."
+      },
+      {
+        "label": "Architecture",
+        "file": "marformer-attention.png",
+        "alt": "Marformer architecture and a relational attention block connecting ratings to criteria, annotators, and items.",
+        "caption": "Figure 2. Each rating links an annotator, an item, and a criterion. Marformer uses those relationships to guide attention."
+      }
+    ],
     "links": [
       {
         "label": "arXiv",
@@ -107,7 +133,20 @@
     "name": "SpeedRunner",
     "topic": "Programmatic skill learning",
     "status": "Preprint · arXiv · 2026",
-    "image_alt": "A sequence of agent actions compressed into a reusable skill and invoked again.",
+    "figures": [
+      {
+        "label": "Results",
+        "file": "speedrunner-results.svg",
+        "alt": "Three plots compare performance against cost per trace. SpeedRunner is the green star in the upper left of each plot.",
+        "caption": "Figure 1. Performance and cost per trace on Crafter, ScienceWorld, and BabyAI. Higher and farther left is better."
+      },
+      {
+        "label": "Skill learning",
+        "file": "speedrunner-cycle.png",
+        "alt": "The actor collects trajectories during the wake phase. The inducer examines them and edits the skill library during the sleep phase.",
+        "caption": "Figure 2. After repeated failures to find a resource, SpeedRunner adds an exploration routine to its skill library."
+      }
+    ],
     "links": [
       {
         "label": "arXiv",
@@ -149,7 +188,20 @@
     "topic": "Human-centered NLP",
     "status": "CSCW Companion · 2026",
     "author_order_note": "Student authors listed alphabetically.",
-    "image_alt": "Two discussion panes linked across communities through related perspectives.",
+    "figures": [
+      {
+        "label": "Related posts",
+        "file": "crossweave-posts.png",
+        "alt": "Two highlighted passages connect posts about energy policy across communities.",
+        "caption": "Figure 1a. Hovering over a passage in a related post highlights the corresponding passage in the main discussion."
+      },
+      {
+        "label": "Draft feedback",
+        "file": "crossweave-feedback.png",
+        "alt": "A draft question about oil workers appears above feedback and three possible replies.",
+        "caption": "Figure 1b. CrossWeave suggests ways to clarify a draft and previews how other readers might respond."
+      }
+    ],
     "links": [
       {
         "label": "arXiv",
@@ -199,7 +251,20 @@
     "name": "When LLMs Know They Don’t",
     "topic": "Uncertainty and clarification",
     "status": "Research report · 2026",
-    "image_alt": "A question with missing information passes through a representation probe, prompting a clarification question.",
+    "figures": [
+      {
+        "label": "Probe results",
+        "file": "logical-insufficiency-probes.png",
+        "alt": "Training and test F1 scores by layer for probes on Qwen2.5-Math-1.5B and Llama-3.2-1B-Instruct.",
+        "caption": "Figure 2. Probes detect when a question lacks information. Test F1 peaks at layer 20 in Qwen and layer 9 in Llama."
+      },
+      {
+        "label": "Clarification",
+        "file": "logical-insufficiency-pipeline.png",
+        "alt": "In the first exchange the model guesses how many files were discarded. In the second, a probe prompts it to ask for that number.",
+        "caption": "Figure 1. A probe flags an incomplete question so the model can ask for the missing information before answering."
+      }
+    ],
     "links": [
       {
         "label": "PDF",

@@ -1,0 +1,61 @@
+{% assign figures = include.paper.figures %}
+{% assign dialog_id = 'figures-' | append: include.key %}
+<figure class="paper-figures" aria-label="{{ include.paper.name | escape }} figures">
+  <a
+    class="figure-stage"
+    href="{{ figures.first.file | prepend: '/assets/img/paper_figures/' | relative_url }}"
+    data-open-dialog="{{ dialog_id }}"
+    aria-haspopup="dialog"
+  >
+    <span class="figure-frame">
+      {% for view in figures %}
+        <img
+          src="{{ view.file | prepend: '/assets/img/paper_figures/' | relative_url }}"
+          alt="{{ view.alt | escape }}"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+        >
+      {% endfor %}
+    </span>
+    <span class="sr-only">Enlarge {{ include.paper.name | escape }} figure</span>
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M2 8V2h6M12 2h6v6M18 12v6h-6M8 18H2v-6"/>
+    </svg>
+  </a>
+  <dialog class="research-dialog figure-dialog" id="{{ dialog_id }}" aria-label="{{ include.paper.name | escape }} figures">
+    <div class="dialog-top">
+      <strong>{{ include.paper.name | escape }}</strong>
+      <button type="button" class="paper-button" data-close-dialog autofocus>Close ×</button>
+    </div>
+    <div class="figure-choices">
+      {% for view in figures %}
+        <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ view.label | escape }}</button>
+      {% endfor %}
+    </div>
+    <div class="figure-slides" aria-live="polite">
+      {% for view in figures %}
+        {% assign original_url = view.file | prepend: '/assets/img/paper_figures/' | relative_url %}
+        <div aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+          <a class="figure-original" href="{{ original_url }}" target="_blank" rel="noopener">
+            <img src="{{ original_url }}" alt="{{ view.alt | escape }}" loading="lazy">
+            <span>Open full-size image ↗</span>
+          </a>
+          <p>{{ view.caption | escape }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </dialog>
+  <figcaption class="figure-choices">
+    {% for view in figures %}
+      <a
+        href="{{ view.file | prepend: '/assets/img/paper_figures/' | relative_url }}"
+        data-open-dialog="{{ dialog_id }}"
+        aria-haspopup="dialog"
+        aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+      >
+        {{- view.label | escape -}}
+      </a>
+    {% endfor %}
+  </figcaption>
+</figure>
