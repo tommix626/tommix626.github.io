@@ -194,6 +194,8 @@ jekyll-minifier:
   compress_css: false
   exclude:
   - robots.txt
+  - agents.txt
+  - llms.txt
 terser:
   compress:
     drop_console: true

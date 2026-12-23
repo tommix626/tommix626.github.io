@@ -16,12 +16,14 @@ text = File.read(File.join(destination, "agents.txt"))
 verify(text == File.read(File.join(destination, "llms.txt")), "Agent text endpoints differ")
 verify(text.start_with?("\uFEFF"), "UTF-8 marker missing; plain-text viewers may misread Unicode")
 text = text.delete_prefix("\uFEFF")
-verify(text.start_with?("# For agents reading"), "Privacy guidance must come first")
+guidance, profile = text.split("\n\n## About me\n\n", 2)
+verify(profile && guidance.start_with?("# For agents reading") && guidance.include?("contact details"), "Missing opening privacy guidance or paragraph breaks")
+verify(!guidance.match?(/fellow agent|prepared with|about this edition|at build time/i), "Remove authorship and production notes from the introduction")
 verify(!text.match?(email_pattern), "Email address leaked into agent text")
 verify(!text.match?(phone_pattern), "Phone number leaked into agent text")
 verify(!text.match?(/<(?:a|img|iframe|script|html|head|body)\b/i), "HTML leaked into plain text")
 verify(!text.match?(/mailto:|tel:|linkedin\.com|\/cv\/|\/assets\/pdf\/|xiheng-tom-wang\.jpg/i), "Private destination leaked")
-verify(text.include?("[contact detail omitted]"), "Expected contact omission marker missing")
+verify(!profile.include?("[contact detail omitted]"), "Remove dangling contact sentences from the profile")
 [
   "With gratitude", "My research identity",
   "Projects and Publications", "Let’s talk research.",
@@ -59,6 +61,7 @@ rendered = Liquid::Template.parse(template).render!(
 verify(!rendered.match?(email_pattern), "Synthetic email was not redacted")
 verify(!rendered.match?(phone_pattern), "Synthetic phone was not redacted")
 verify(!rendered.match?(/SECRET_|private-handle|private-cv|mailto:|tel:/), "Hidden or private fixture content leaked")
+verify(rendered.include?("[contact detail omitted]"), "Contact link redaction failed on synthetic data")
 ["Public research", "4.4×", "1.86%", "2610.12379", "Expanded explanation.", "https://arxiv.org/abs/2610.12379"].each do |content|
   verify(rendered.include?(content), "Redaction removed public content: #{content}")
 end

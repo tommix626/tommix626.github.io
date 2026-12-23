@@ -16,7 +16,7 @@
 {%- assign source = source
   | regex_replace: '<p[^>]*class="agent-note"[^>]*>[\s\S]*?</p>', ''
   | regex_replace: '<p[^>]*class="[^"]*preview-hint[^"]*"[^>]*>[\s\S]*?</p>', ''
-  | regex_replace: '<div[^>]*class="profile-links"[^>]*>[\s\S]*?</div>', '[Personal contact details and profile links omitted.]'
+  | regex_replace: '<div[^>]*class="profile-links"[^>]*>[\s\S]*?</div>', ''
   | regex_replace: '<script\b[^>]*>[\s\S]*?</script>', ''
   | regex_replace: '<style\b[^>]*>[\s\S]*?</style>', ''
   | regex_replace: '<iframe\b[^>]*>[\s\S]*?</iframe>', ''
@@ -29,6 +29,8 @@
     '\2 (https://www.youtube.com/watch?v=\1)'
   | regex_replace: '<button\b[^>]*>[\s\S]*?</button>', ''
   | regex_replace: '<a\b[^>]*href="(?i:mailto:|tel:|sms:)[^"]*"[^>]*>[\s\S]*?</a>', '[contact detail omitted]'
+  | replace: ' You can reach me at [contact detail omitted].', ''
+  | replace: ' · Click to enlarge.', ''
   | regex_replace: '<a\b[^>]*href="[^"]*(?i:linkedin\.com|/cv/|/assets/pdf/)[^"]*"[^>]*>([\s\S]*?)</a>', '\1'
   | regex_replace: 'href="/(?!/)', absolute_href
   | replace: 'href="#', absolute_fragment
@@ -58,11 +60,10 @@
   | regex_replace: '\n{3,}', gap
   | strip
 -%}
+{%- capture guidance -%}{% include agent-guidance.txt %}{%- endcapture -%}
 {{- '%EF%BB%BF' | url_decode -}}
-{% include agent-guidance.txt %} Human-facing homepage: {{ '/' | absolute_url }}
+{{ guidance | strip }}
 
-Plain-text edition: {{ '/agents.txt' | absolute_url }}
-
-# Homepage — text edition
+## About me
 
 {{ source }}
