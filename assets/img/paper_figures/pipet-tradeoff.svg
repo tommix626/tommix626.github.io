@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">PipeT and standard Transformer decoding time versus test loss</title>
+  <desc id="desc">Figure 2a replotted from Table 12 of Pipelined Transformer. Each color is a matched parameter and training-token budget. PipeT uses stars on a solid line. The dashed line joins the lowest-loss standard Transformers. Faint circles show the depth sweeps. Both axes favor smaller values.</desc>
+  <defs>
+    <path id="star" d="M0 -16.5 4.5 -5.8 16 -5 7 2.7 9.9 14.1 0 7.8 -9.9 14.1 -7 2.7 -16 -5 -4.5 -5.8Z"/>
+  </defs>
+  <rect width="1000" height="560" fill="white"/>
+  <g font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" fill="#273043">
+    <g fill="none" stroke="#e5e7ed" stroke-width="1.4">
+      <path d="M132 394.47H980"/>
+      <path d="M132 320.73H980"/>
+      <path d="M132 246.97H980"/>
+      <path d="M132 173.22H980"/>
+      <path d="M132 99.47H980"/>
+      <path d="M132 25.72H980"/>
+    </g>
+    <path stroke="#273043" stroke-width="3" fill="none" d="M132 10V452H981"/>
+    <g font-size="29" text-anchor="end">
+      <text x="117" y="403.47">1.25</text>
+      <text x="117" y="329.73">1.50</text>
+      <text x="117" y="255.97">1.75</text>
+      <text x="117" y="182.22">2.00</text>
+      <text x="117" y="108.47">2.25</text>
+      <text x="117" y="34.72">2.50</text>
+    </g>
+    <g text-anchor="middle" font-size="29">
+      <path stroke="#273043" stroke-width="3" d="M242 452v9"/><text x="242" y="491">0</text>
+      <path stroke="#273043" stroke-width="3" d="M443 452v9"/><text x="443" y="491">1</text>
+      <path stroke="#273043" stroke-width="3" d="M644 452v9"/><text x="644" y="491">2</text>
+      <path stroke="#273043" stroke-width="3" d="M845 452v9"/><text x="845" y="491">3</text>
+      <text font-size="34" x="556" y="538">Decoding time per token (ms)</text>
+      <text font-size="34" transform="translate(36 232) rotate(-90)">Test loss (bits/byte)</text>
+    </g>
+    <!-- Table 12. Within each budget, points follow increasing Transformer depth. -->
+    <g fill="none" stroke-width="3" opacity="0.36">
+      <g stroke="#290996">
+        <polyline points="269.34,53.34 292.05,76.2 306.72,79.36 336.47,73.6 375.06,67.23 396.57,58.56 462.9,43.84 567.42,25.52" stroke-dasharray="9 7"/>
+        <circle cx="269.34" cy="53.34" r="5.2" fill="#290996" fill-opacity="0.33"><title>Transformer, 4M, 1 layer, 0.136 ms/token, 2.4064 bits/byte</title></circle>
+        <circle cx="292.05" cy="76.2" r="5.2" fill="#290996" fill-opacity="0.33"><title>Transformer, 4M, 2 layers, 0.249 ms/token, 2.3289 bits/byte</title></circle>
+        <circle cx="306.72" cy="79.36" r="5.2" fill="#290996" fill-opacity="0.33"><title>Transformer, 4M, 3 layers, 0.322 ms/token, 2.3182 bits/byte</title></circle>
+        <circle cx="336.47" cy="73.6" r="5.2" fill="#290996" fill-opacity="0.33"><title>Transformer, 4M, 4 layers, 0.470 ms/token, 2.3377 bits/byte</title></circle>
+        <circle cx="375.06" cy="67.23" r="5.2" fill="#290996" fill-opacity="0.33"><title>Transformer, 4M, 6 layers, 0.662 ms/token, 2.3593 bits/byte</title></circle>
+        <circle cx="396.57" cy="58.56" r="5.2" fill="#290996" fill-opacity="0.33"><title>Transformer, 4M, 8 layers, 0.769 ms/token, 2.3887 bits/byte</title></circle>
+        <circle cx="462.9" cy="43.84" r="5.2" fill="#290996" fill-opacity="0.33"><title>Transformer, 4M, 12 layers, 1.099 ms/token, 2.4386 bits/byte</title></circle>
+        <circle cx="567.42" cy="25.52" r="5.2" fill="#290996" fill-opacity="0.33"><title>Transformer, 4M, 16 layers, 1.619 ms/token, 2.5007 bits/byte</title></circle>
+      </g>
+      <g stroke="#5a05a5">
+        <polyline points="274.76,126.38 294.26,133.31 312.15,141.51 331.65,138.15 382.3,131.22 407.02,128.74 497.67,116.79 535.66,105.43" stroke-dasharray="9 7"/>
+        <circle cx="274.76" cy="126.38" r="5.2" fill="#5a05a5" fill-opacity="0.33"><title>Transformer, 6M, 1 layer, 0.163 ms/token, 2.1588 bits/byte</title></circle>
+        <circle cx="294.26" cy="133.31" r="5.2" fill="#5a05a5" fill-opacity="0.33"><title>Transformer, 6M, 2 layers, 0.260 ms/token, 2.1353 bits/byte</title></circle>
+        <circle cx="312.15" cy="141.51" r="5.2" fill="#5a05a5" fill-opacity="0.33"><title>Transformer, 6M, 3 layers, 0.349 ms/token, 2.1075 bits/byte</title></circle>
+        <circle cx="331.65" cy="138.15" r="5.2" fill="#5a05a5" fill-opacity="0.33"><title>Transformer, 6M, 4 layers, 0.446 ms/token, 2.1189 bits/byte</title></circle>
+        <circle cx="382.3" cy="131.22" r="5.2" fill="#5a05a5" fill-opacity="0.33"><title>Transformer, 6M, 6 layers, 0.698 ms/token, 2.1424 bits/byte</title></circle>
+        <circle cx="407.02" cy="128.74" r="5.2" fill="#5a05a5" fill-opacity="0.33"><title>Transformer, 6M, 8 layers, 0.821 ms/token, 2.1508 bits/byte</title></circle>
+        <circle cx="497.67" cy="116.79" r="5.2" fill="#5a05a5" fill-opacity="0.33"><title>Transformer, 6M, 12 layers, 1.272 ms/token, 2.1913 bits/byte</title></circle>
+        <circle cx="535.66" cy="105.43" r="5.2" fill="#5a05a5" fill-opacity="0.33"><title>Transformer, 6M, 16 layers, 1.461 ms/token, 2.2298 bits/byte</title></circle>
+      </g>
+      <g stroke="#8e0d9b">
+        <polyline points="284.01,207.86 302.7,216.88 323.61,266.8 341.9,273.85 398.58,266.62 418.48,266.12 493.25,248.15 604.6,231.81" stroke-dasharray="9 7"/>
+        <circle cx="284.01" cy="207.86" r="5.2" fill="#8e0d9b" fill-opacity="0.33"><title>Transformer, 15M, 1 layer, 0.209 ms/token, 1.8826 bits/byte</title></circle>
+        <circle cx="302.7" cy="216.88" r="5.2" fill="#8e0d9b" fill-opacity="0.33"><title>Transformer, 15M, 2 layers, 0.302 ms/token, 1.8520 bits/byte</title></circle>
+        <circle cx="323.61" cy="266.8" r="5.2" fill="#8e0d9b" fill-opacity="0.33"><title>Transformer, 15M, 3 layers, 0.406 ms/token, 1.6828 bits/byte</title></circle>
+        <circle cx="341.9" cy="273.85" r="5.2" fill="#8e0d9b" fill-opacity="0.33"><title>Transformer, 15M, 4 layers, 0.497 ms/token, 1.6589 bits/byte</title></circle>
+        <circle cx="398.58" cy="266.62" r="5.2" fill="#8e0d9b" fill-opacity="0.33"><title>Transformer, 15M, 6 layers, 0.779 ms/token, 1.6834 bits/byte</title></circle>
+        <circle cx="418.48" cy="266.12" r="5.2" fill="#8e0d9b" fill-opacity="0.33"><title>Transformer, 15M, 8 layers, 0.878 ms/token, 1.6851 bits/byte</title></circle>
+        <circle cx="493.25" cy="248.15" r="5.2" fill="#8e0d9b" fill-opacity="0.33"><title>Transformer, 15M, 12 layers, 1.250 ms/token, 1.7460 bits/byte</title></circle>
+        <circle cx="604.6" cy="231.81" r="5.2" fill="#8e0d9b" fill-opacity="0.33"><title>Transformer, 15M, 16 layers, 1.804 ms/token, 1.8014 bits/byte</title></circle>
+      </g>
+      <g stroke="#b82b88">
+        <polyline points="300.49,249.57 323,304.06 341.5,322.55 368.03,325.83 415.26,329.49 437.37,329.01 524.61,326.42 590.94,324.86" stroke-dasharray="9 7"/>
+        <circle cx="300.49" cy="249.57" r="5.2" fill="#b82b88" fill-opacity="0.33"><title>Transformer, 30M, 1 layer, 0.291 ms/token, 1.7412 bits/byte</title></circle>
+        <circle cx="323" cy="304.06" r="5.2" fill="#b82b88" fill-opacity="0.33"><title>Transformer, 30M, 2 layers, 0.403 ms/token, 1.5565 bits/byte</title></circle>
+        <circle cx="341.5" cy="322.55" r="5.2" fill="#b82b88" fill-opacity="0.33"><title>Transformer, 30M, 3 layers, 0.495 ms/token, 1.4938 bits/byte</title></circle>
+        <circle cx="368.03" cy="325.83" r="5.2" fill="#b82b88" fill-opacity="0.33"><title>Transformer, 30M, 4 layers, 0.627 ms/token, 1.4827 bits/byte</title></circle>
+        <circle cx="415.26" cy="329.49" r="5.2" fill="#b82b88" fill-opacity="0.33"><title>Transformer, 30M, 6 layers, 0.862 ms/token, 1.4703 bits/byte</title></circle>
+        <circle cx="437.37" cy="329.01" r="5.2" fill="#b82b88" fill-opacity="0.33"><title>Transformer, 30M, 8 layers, 0.972 ms/token, 1.4719 bits/byte</title></circle>
+        <circle cx="524.61" cy="326.42" r="5.2" fill="#b82b88" fill-opacity="0.33"><title>Transformer, 30M, 12 layers, 1.406 ms/token, 1.4807 bits/byte</title></circle>
+        <circle cx="590.94" cy="324.86" r="5.2" fill="#b82b88" fill-opacity="0.33"><title>Transformer, 30M, 16 layers, 1.736 ms/token, 1.4860 bits/byte</title></circle>
+      </g>
+      <g stroke="#d9496a">
+        <polyline points="322,279.81 340.09,354.77 363.4,363.26 388.53,367.69 435.16,373.47 488.63,374 583.5,374.27 627.52,373.35" stroke-dasharray="9 7"/>
+        <circle cx="322" cy="279.81" r="5.2" fill="#d9496a" fill-opacity="0.33"><title>Transformer, 60M, 1 layer, 0.398 ms/token, 1.6387 bits/byte</title></circle>
+        <circle cx="340.09" cy="354.77" r="5.2" fill="#d9496a" fill-opacity="0.33"><title>Transformer, 60M, 2 layers, 0.488 ms/token, 1.3846 bits/byte</title></circle>
+        <circle cx="363.4" cy="363.26" r="5.2" fill="#d9496a" fill-opacity="0.33"><title>Transformer, 60M, 3 layers, 0.604 ms/token, 1.3558 bits/byte</title></circle>
+        <circle cx="388.53" cy="367.69" r="5.2" fill="#d9496a" fill-opacity="0.33"><title>Transformer, 60M, 4 layers, 0.729 ms/token, 1.3408 bits/byte</title></circle>
+        <circle cx="435.16" cy="373.47" r="5.2" fill="#d9496a" fill-opacity="0.33"><title>Transformer, 60M, 6 layers, 0.961 ms/token, 1.3212 bits/byte</title></circle>
+        <circle cx="488.63" cy="374" r="5.2" fill="#d9496a" fill-opacity="0.33"><title>Transformer, 60M, 8 layers, 1.227 ms/token, 1.3194 bits/byte</title></circle>
+        <circle cx="583.5" cy="374.27" r="5.2" fill="#d9496a" fill-opacity="0.33"><title>Transformer, 60M, 12 layers, 1.699 ms/token, 1.3185 bits/byte</title></circle>
+        <circle cx="627.52" cy="373.35" r="5.2" fill="#d9496a" fill-opacity="0.33"><title>Transformer, 60M, 16 layers, 1.918 ms/token, 1.3216 bits/byte</title></circle>
+      </g>
+      <g stroke="#ef7452">
+        <polyline points="343.71,294.56 383.3,376.8 412.65,385.63 435.76,390.79 477.37,397.54 533.25,398.55 602.39,400.73 714.35,401.11" stroke-dasharray="9 7"/>
+        <circle cx="343.71" cy="294.56" r="5.2" fill="#ef7452" fill-opacity="0.33"><title>Transformer, 100M, 1 layer, 0.506 ms/token, 1.5887 bits/byte</title></circle>
+        <circle cx="383.3" cy="376.8" r="5.2" fill="#ef7452" fill-opacity="0.33"><title>Transformer, 100M, 2 layers, 0.703 ms/token, 1.3099 bits/byte</title></circle>
+        <circle cx="412.65" cy="385.63" r="5.2" fill="#ef7452" fill-opacity="0.33"><title>Transformer, 100M, 3 layers, 0.849 ms/token, 1.2800 bits/byte</title></circle>
+        <circle cx="435.76" cy="390.79" r="5.2" fill="#ef7452" fill-opacity="0.33"><title>Transformer, 100M, 4 layers, 0.964 ms/token, 1.2625 bits/byte</title></circle>
+        <circle cx="477.37" cy="397.54" r="5.2" fill="#ef7452" fill-opacity="0.33"><title>Transformer, 100M, 6 layers, 1.171 ms/token, 1.2396 bits/byte</title></circle>
+        <circle cx="533.25" cy="398.55" r="5.2" fill="#ef7452" fill-opacity="0.33"><title>Transformer, 100M, 8 layers, 1.449 ms/token, 1.2362 bits/byte</title></circle>
+        <circle cx="602.39" cy="400.73" r="5.2" fill="#ef7452" fill-opacity="0.33"><title>Transformer, 100M, 12 layers, 1.793 ms/token, 1.2288 bits/byte</title></circle>
+        <circle cx="714.35" cy="401.11" r="5.2" fill="#ef7452" fill-opacity="0.33"><title>Transformer, 100M, 16 layers, 2.350 ms/token, 1.2275 bits/byte</title></circle>
+      </g>
+      <g stroke="#ff9d34">
+        <polyline points="516.57,417.04 579.28,423.95 621.89,426.72 677.77,429.4 817.66,430.82 955.15,430.85" stroke-dasharray="9 7"/>
+        <circle cx="516.57" cy="417.04" r="5.2" fill="#ff9d34" fill-opacity="0.33"><title>Transformer, 200M, 4 layers, 1.366 ms/token, 1.1735 bits/byte</title></circle>
+        <circle cx="579.28" cy="423.95" r="5.2" fill="#ff9d34" fill-opacity="0.33"><title>Transformer, 200M, 6 layers, 1.678 ms/token, 1.1501 bits/byte</title></circle>
+        <circle cx="621.89" cy="426.72" r="5.2" fill="#ff9d34" fill-opacity="0.33"><title>Transformer, 200M, 8 layers, 1.890 ms/token, 1.1407 bits/byte</title></circle>
+        <circle cx="677.77" cy="429.4" r="5.2" fill="#ff9d34" fill-opacity="0.33"><title>Transformer, 200M, 12 layers, 2.168 ms/token, 1.1316 bits/byte</title></circle>
+        <circle cx="817.66" cy="430.82" r="5.2" fill="#ff9d34" fill-opacity="0.33"><title>Transformer, 200M, 16 layers, 2.864 ms/token, 1.1268 bits/byte</title></circle>
+        <circle cx="955.15" cy="430.85" r="5.2" fill="#ff9d34" fill-opacity="0.33"><title>Transformer, 200M, 24 layers, 3.548 ms/token, 1.1267 bits/byte</title></circle>
+      </g>
+    </g>
+    <g stroke="#535b6c" stroke-width="5.2" fill="none" stroke-linejoin="round">
+      <polyline points="277.98,84.28 284.01,140.1 290.24,270.81 295.87,327.86 322.8,369.16 350.34,394.39 398.78,420.38"/>
+      <polyline points="306.72,79.36 312.15,141.51 341.9,273.85 415.26,329.49 583.5,374.27 714.35,401.11 955.15,430.85" stroke-dasharray="13 8"/>
+    </g>
+    <g stroke="#fff" stroke-width="1.4" stroke-linejoin="round">
+      <circle cx="306.72" cy="79.36" r="10.8" fill="#290996"><title>Best-loss Transformer, 4M, 3 layers, 0.322 ms/token, 2.3182 bits/byte</title></circle>
+      <use xlink:href="#star" x="277.98" y="84.28" fill="#290996"><title>PipeT, 4M, 1 layer, 0.179 ms/token, 2.3015 bits/byte</title></use>
+      <circle cx="312.15" cy="141.51" r="10.8" fill="#5a05a5"><title>Best-loss Transformer, 6M, 3 layers, 0.349 ms/token, 2.1075 bits/byte</title></circle>
+      <use xlink:href="#star" x="284.01" y="140.1" fill="#5a05a5"><title>PipeT, 6M, 1 layer, 0.209 ms/token, 2.1123 bits/byte</title></use>
+      <circle cx="341.9" cy="273.85" r="10.8" fill="#8e0d9b"><title>Best-loss Transformer, 15M, 4 layers, 0.497 ms/token, 1.6589 bits/byte</title></circle>
+      <use xlink:href="#star" x="290.24" y="270.81" fill="#8e0d9b"><title>PipeT, 15M, 2 layers, 0.240 ms/token, 1.6692 bits/byte</title></use>
+      <circle cx="415.26" cy="329.49" r="10.8" fill="#b82b88"><title>Best-loss Transformer, 30M, 6 layers, 0.862 ms/token, 1.4703 bits/byte</title></circle>
+      <use xlink:href="#star" x="295.87" y="327.86" fill="#b82b88"><title>PipeT, 30M, 2 layers, 0.268 ms/token, 1.4758 bits/byte</title></use>
+      <circle cx="583.5" cy="374.27" r="10.8" fill="#d9496a"><title>Best-loss Transformer, 60M, 12 layers, 1.699 ms/token, 1.3185 bits/byte</title></circle>
+      <use xlink:href="#star" x="322.8" y="369.16" fill="#d9496a"><title>PipeT, 60M, 3 layers, 0.402 ms/token, 1.3358 bits/byte</title></use>
+      <circle cx="714.35" cy="401.11" r="10.8" fill="#ef7452"><title>Best-loss Transformer, 100M, 16 layers, 2.350 ms/token, 1.2275 bits/byte</title></circle>
+      <use xlink:href="#star" x="350.34" y="394.39" fill="#ef7452"><title>PipeT, 100M, 3 layers, 0.539 ms/token, 1.2503 bits/byte</title></use>
+      <circle cx="955.15" cy="430.85" r="10.8" fill="#ff9d34"><title>Best-loss Transformer, 200M, 24 layers, 3.548 ms/token, 1.1267 bits/byte</title></circle>
+      <use xlink:href="#star" x="398.78" y="420.38" fill="#ff9d34"><title>PipeT, 200M, 3 layers, 0.780 ms/token, 1.1622 bits/byte</title></use>
+    </g>
+    <g text-anchor="end" font-size="28" font-weight="600">
+      <text x="254" y="93" fill="#290996">4M</text>
+      <text x="260" y="149" fill="#5a05a5">6M</text>
+      <text x="266" y="280" fill="#891191">15M</text>
+      <text x="272" y="337" fill="#ac227e">30M</text>
+      <text x="299" y="374" fill="#c23555">60M</text>
+      <text x="326" y="403" fill="#c24924">100M</text>
+      <text x="375" y="436" fill="#b85c06">200M</text>
+    </g>
+    <g font-size="30" font-weight="600">
+      <rect x="568" y="53" width="417" height="107" rx="8" fill="white"/>
+      <path d="M579 81h64" stroke="#535b6c" stroke-width="4.5"/>
+      <use xlink:href="#star" x="611" y="81"/>
+      <text x="656" y="91">Our model (PipeT)</text>
+      <path d="M579 131h64" stroke="#535b6c" stroke-width="4.5" stroke-dasharray="12 6"/>
+      <circle cx="611" cy="131" r="10"/>
+      <text x="656" y="141">Standard Transformer</text>
+    </g>
+  </g>
+</svg>

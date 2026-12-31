@@ -16,12 +16,12 @@
     ],
     "abstract_source": "https://www.cs.jhu.edu/~jason/papers/#wang-et-al-2026",
     "figure": {
-      "path": "/assets/img/paper_figures/pipet-results.png",
-      "alt": "Test loss against decoding time per token for models from 4M to 200M parameters. PipeT models are stars; standard Transformer variants are circles.",
-      "width": 1169,
-      "height": 942,
-      "caption": "Quality–latency tradeoff across parameter budgets. Stars denote PipeT; circles denote standard Transformer variants. Lower and further left is better.",
-      "source": "https://anonymous.4open.science/w/pipet-website-8677/"
+      "path": "/assets/img/paper_figures/pipet-tradeoff.svg",
+      "alt": "Test loss versus decoding time per token for models from 4M to 200M parameters. Stars mark PipeT. The dashed line connects the lowest-loss standard Transformer at each budget.",
+      "width": 1000,
+      "height": 560,
+      "caption": "Figure 2a, replotted from Table 12. Each color is a parameter budget. Faint circles show the Transformer depth sweep. Lower and farther left is better.",
+      "source": "https://openreview.net/forum?id=ORnDqWLo1e"
     }
   },
   {

@@ -15,7 +15,7 @@ Some topics I'm exploring are
 <a class="research-topic" href="#wang2026pipet" data-open-dialog="interest-wang2026pipet" aria-haspopup="dialog" aria-controls="interest-wang2026pipet">efficient neural architectures</a>,
 <a class="research-topic" href="#singh2026marformer" data-open-dialog="interest-singh2026marformer" aria-haspopup="dialog" aria-controls="interest-singh2026marformer">learning from incomplete information</a>, and
 <a class="research-topic" href="#huang2026speedrunner" data-open-dialog="interest-huang2026speedrunner" aria-haspopup="dialog" aria-controls="interest-huang2026speedrunner">learning reusable skills</a>.<br>
-<a href="{{ '/research/#questions-heading' | relative_url }}">See the questions that haunt me at night&nbsp;→</a>
+<a href="{{ '/research/#questions-heading' | relative_url }}">See other questions that currently haunt me at night&nbsp;→</a>
 
 At Johns Hopkins, I've worked with [Jason Eisner](https://www.cs.jhu.edu/~jason/) for the past three and a half years on
 <a class="research-topic" href="{{ '/research/#preference-rankings' | relative_url }}" data-open-dialog="research-note-preference-rankings" aria-haspopup="dialog" aria-controls="research-note-preference-rankings">models of human and LLM preference rankings</a>,
@@ -26,7 +26,7 @@ I also work with [Daniel Khashabi](https://www.cs.jhu.edu/~danielk/) and [Nichol
 I'm also fortunate to work with [Yoon Kim](https://people.csail.mit.edu/yoonkim/) at MIT CSAIL on
 <a class="research-topic" href="{{ '/research/#rereading-and-memory' | relative_url }}" data-open-dialog="research-note-rereading-and-memory" aria-haspopup="dialog" aria-controls="research-note-rereading-and-memory">improving long-context behavior in linear sequence models</a>.
 
-**Updates:** Our [PipeT](#wang2026pipet) paper has been accepted to **ICLR 2027 (poster)**. I also received an **Honorable Mention** in the
+**Updates:** Our [PipeT](#wang2026pipet) paper has been accepted to **ICLR 2027**. I also received an **Honorable Mention** in the
 [CRA Outstanding Undergraduate Researcher Award](https://cra.org/about/awards/outstanding-undergraduate-researcher-award/).
 {: .home-updates}
 
@@ -60,15 +60,31 @@ I'm also fortunate to work with [Yoon Kim](https://people.csail.mit.edu/yoonkim/
 
 <section class="fun-things" aria-labelledby="fun-heading">
   <h2 id="fun-heading">Fun things</h2>
-  <p>
-    Andy Weir’s <a href="https://galactanet.com/oneoff/theegg.html"><em>The Egg</em></a> left me wondering how I’d treat a stranger if I knew
-    I’d live through the same encounter from their side someday.
-  </p>
-  <p>
-    My favorite moment in a puzzle game is realizing, “Wait, I could’ve done that an hour ago!” I love
-    <a href="https://www.mobiusdigitalgames.com/outer-wilds.html"><em>Outer Wilds</em></a>,
-    <a href="https://braid-game.com/"><em>Braid</em></a>, and <a href="https://the-witness.net/"><em>The Witness</em></a> for that feeling.
-  </p>
+  <p>Andy Weir’s <a href="https://galactanet.com/oneoff/theegg.html"><em>The Egg</em></a> changed my philosophy of life.</p>
+  <p>I also enjoy the <a href="https://en.wikipedia.org/wiki/Eureka_effect">Eureka moments</a> in puzzle games. Here are three of my favorites.</p>
+  <ul class="game-strip">
+    <li>
+      <a href="https://www.mobiusdigitalgames.com/outer-wilds.html">
+        <img src="{{ '/assets/img/games/outer-wilds.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
+        <span>Outer Wilds</span>
+      </a>
+      <p>What you learn carries over from one time loop to the next.</p>
+    </li>
+    <li>
+      <a href="https://braid-game.com/">
+        <img src="{{ '/assets/img/games/braid.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
+        <span>Braid</span>
+      </a>
+      <p>Rewinding time doesn’t undo everything.</p>
+    </li>
+    <li>
+      <a href="https://the-witness.net/">
+        <img src="{{ '/assets/img/games/the-witness.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
+        <span>The Witness</span>
+      </a>
+      <p>You figure out the rules by drawing lines.</p>
+    </li>
+  </ul>
 </section>
 
 {% include interest-cards.liquid %}

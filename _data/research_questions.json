@@ -13,6 +13,6 @@
   },
   {
     "title": "Does grokking have to take so long?",
-    "note": "Finding the right latent structure can feel like a combinatorial search—much like research itself. Can we steer that search? Is the long delay avoidable?"
+    "note": "A [Fourier circuit for modular addition](https://arxiv.org/abs/2301.05217) can form before test accuracy jumps. How much of the delay comes from finding the circuit, and how much from learning to rely on it? Can we speed up either step?"
   }
 ]

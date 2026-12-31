@@ -2,8 +2,14 @@
   "wang2026pipet": {
     "name": "PipeT",
     "topic": "Efficient architectures",
-    "status": "ICLR 2027 · Accepted (poster)",
+    "status": "ICLR 2027 · Accepted",
     "figures": [
+      {
+        "label": "Tradeoff",
+        "file": "pipet-tradeoff.svg",
+        "alt": "Test loss versus decoding time. Stars on the solid line mark PipeT. Filled circles on the dashed line mark the lowest-loss standard Transformer at each parameter budget. At 100M parameters, PipeT decodes in 0.539 ms per token versus 2.350 ms, with 1.86% higher test loss.",
+        "caption": "Figure 2a, replotted from Table 12. Each color is a parameter budget. Faint circles show the Transformer depth sweep. The dashed line connects the lowest-loss Transformer at each budget. Lower and farther left is better."
+      },
       {
         "label": "Timeline",
         "file": "pipet-timeline.png",
@@ -21,6 +27,10 @@
       {
         "label": "OpenReview",
         "url": "https://openreview.net/forum?id=ORnDqWLo1e"
+      },
+      {
+        "label": "PDF",
+        "url": "https://openreview.net/pdf?id=ORnDqWLo1e"
       },
       {
         "label": "Project website",

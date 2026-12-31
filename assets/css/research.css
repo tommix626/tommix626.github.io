@@ -144,6 +144,13 @@ body {
   background: white;
   border: 1px solid var(--research-line);
 }
+#wang2026pipet .figure-frame {
+  aspect-ratio: 1.8;
+}
+.figure-choices:has(> :nth-child(3)) {
+  gap: clamp(0.5rem, 1.2vw, 0.9rem);
+  flex-wrap: wrap;
+}
 .figure-stage:is(:hover, :focus-visible) .figure-frame {
   border-color: var(--research-accent);
 }
@@ -402,6 +409,9 @@ figcaption.figure-choices {
 .fun-things {
   margin: 1.35rem 0 2.25rem;
   border-top: 1px solid var(--research-line);
+}
+#fun-heading {
+  scroll-margin-top: 5rem;
 }
 .fun-things a {
   white-space: nowrap;
@@ -765,6 +775,7 @@ footer.sticky-bottom {
 .identity-list li {
   margin: 0.15rem 0;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 .question-note summary {
   cursor: pointer;
@@ -818,14 +829,21 @@ html[data-theme="dark"] .draft-todo {
 }
 .game-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  margin: 1.6rem 0 1.8rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 .game-strip a {
-  font-size: 0.875rem;
+  display: block;
+  font-size: 1rem;
   line-height: 1.4;
-  color: var(--global-text-color);
+  font-weight: 500;
+}
+.game-strip a:is(:hover, :focus-visible) img {
+  outline: 2px solid var(--research-accent);
+  outline-offset: 2px;
 }
 .game-strip img,
 .game-entry img {
@@ -839,7 +857,14 @@ html[data-theme="dark"] .draft-todo {
 }
 .game-strip span {
   display: block;
-  margin-top: 0.6rem;
+  margin-top: 0.45rem;
+}
+.game-strip p {
+  color: var(--research-muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+  margin: 0.15rem 0 0;
 }
 .notebook-link {
   display: inline-flex;
@@ -1232,7 +1257,21 @@ html[data-theme="dark"] .draft-todo {
     max-height: 190px;
   }
   .game-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+  .game-strip li {
+    position: relative;
+    padding-left: 44%;
+    min-height: 18vw;
+  }
+  .game-strip img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 41%;
+  }
+  .game-strip span {
+    margin-top: 0;
   }
   .game-shelf {
     grid-template-columns: 1fr;
