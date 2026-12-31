@@ -61,27 +61,49 @@ I'm also fortunate to work with [Yoon Kim](https://people.csail.mit.edu/yoonkim/
 <section class="fun-things" aria-labelledby="fun-heading">
   <h2 id="fun-heading">Fun things</h2>
   <p>Andy Weir’s <a href="https://galactanet.com/oneoff/theegg.html"><em>The Egg</em></a> changed my philosophy of life.</p>
-  <p>I also enjoy the <a href="https://en.wikipedia.org/wiki/Eureka_effect">Eureka moments</a> in puzzle games. Here are three of my favorites.</p>
-  <ul class="game-strip">
-    <li>
-      <a href="https://www.mobiusdigitalgames.com/outer-wilds.html">
-        <img src="{{ '/assets/img/games/outer-wilds.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
-        <span>Outer Wilds</span>
-      </a>
-    </li>
-    <li>
-      <a href="https://braid-game.com/">
-        <img src="{{ '/assets/img/games/braid.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
-        <span>Braid</span>
-      </a>
-    </li>
-    <li>
-      <a href="https://the-witness.net/">
-        <img src="{{ '/assets/img/games/the-witness.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
-        <span>The Witness</span>
-      </a>
-    </li>
-  </ul>
+  <p>I also enjoy the <a href="https://en.wikipedia.org/wiki/Eureka_effect">Eureka moments</a> in puzzle games.</p>
+  <div class="game-groups">
+    <div class="game-favorites">
+      <h3 id="favorite-games">Favorites</h3>
+      <ul class="game-strip" aria-labelledby="favorite-games">
+        <li>
+          <a href="https://www.mobiusdigitalgames.com/outer-wilds.html">
+            <img src="{{ '/assets/img/games/outer-wilds.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
+            <span>Outer Wilds</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://braid-game.com/">
+            <img src="{{ '/assets/img/games/braid.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
+            <span>Braid</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://the-witness.net/">
+            <img src="{{ '/assets/img/games/the-witness.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
+            <span>The Witness</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="game-current">
+      <h3 id="currently-playing">Currently playing</h3>
+      <ul class="game-strip" aria-labelledby="currently-playing">
+        <li>
+          <a href="https://www.orderofthesinkingstar.com/en/">
+            <img src="{{ '/assets/img/games/order-of-the-sinking-star.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
+            <span>Order of the Sinking Star</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://store.steampowered.com/app/1858720/Message_From_Aliens/">
+            <img src="{{ '/assets/img/games/message-from-aliens.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
+            <span>Message From Aliens</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 {% include interest-cards.liquid %}
