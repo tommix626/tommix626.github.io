@@ -859,13 +859,6 @@ html[data-theme="dark"] .draft-todo {
   display: block;
   margin-top: 0.45rem;
 }
-.game-strip p {
-  color: var(--research-muted);
-  font-size: 0.92rem;
-  line-height: 1.4;
-  text-wrap: pretty;
-  margin: 0.15rem 0 0;
-}
 .notebook-link {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1259,16 +1252,11 @@ html[data-theme="dark"] .draft-todo {
   .game-strip {
     grid-template-columns: 1fr;
   }
-  .game-strip li {
-    position: relative;
-    padding-left: 44%;
-    min-height: 18vw;
-  }
-  .game-strip img {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 41%;
+  .game-strip a {
+    display: grid;
+    grid-template-columns: 41% 1fr;
+    gap: 3%;
+    align-items: center;
   }
   .game-strip span {
     margin-top: 0;

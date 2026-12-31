@@ -68,21 +68,18 @@ I'm also fortunate to work with [Yoon Kim](https://people.csail.mit.edu/yoonkim/
         <img src="{{ '/assets/img/games/outer-wilds.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
         <span>Outer Wilds</span>
       </a>
-      <p>What you learn carries over from one time loop to the next.</p>
     </li>
     <li>
       <a href="https://braid-game.com/">
         <img src="{{ '/assets/img/games/braid.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
         <span>Braid</span>
       </a>
-      <p>Rewinding time doesn’t undo everything.</p>
     </li>
     <li>
       <a href="https://the-witness.net/">
         <img src="{{ '/assets/img/games/the-witness.jpg' | relative_url }}" alt="" width="460" height="215" loading="lazy">
         <span>The Witness</span>
       </a>
-      <p>You figure out the rules by drawing lines.</p>
     </li>
   </ul>
 </section>
